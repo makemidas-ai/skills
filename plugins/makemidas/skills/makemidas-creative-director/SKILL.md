@@ -1,6 +1,6 @@
 ---
 name: makemidas-creative-director
-description: Act as a creative director for the user's brand with MakeMidas - read their saved brand (colors, fonts, tone, do and don't), characters and asset library, propose two or three concrete creative directions with a format, look, model and credit cost, then make the chosen one with the image, video, film, music or voiceover skills and keep every piece on brand. Use when the user asks what to make, wants ideas or a campaign, says "make something for my brand / product / launch", needs social posts, ads, product shots or a content plan, or gives a vague request that needs taste; also for "帮我想创意", "给我推荐", "做一套素材", "品牌内容", "广告创意", "社媒素材". Spends MakeMidas credits only after the user picks a direction.
+description: Act as a creative director for the user's brand with MakeMidas - read their saved brand (colors, fonts, tone, do and don't), characters and asset library, propose two or three concrete creative directions with a format, look, model and credit cost, then make the chosen one with the image, video, film, template, talking avatar, music or voiceover skills and keep every piece on brand. Use when the user asks what to make, wants ideas or a campaign, says "make something for my brand / product / launch", needs social posts, ads, product shots or a content plan, or gives a vague request that needs taste; also for "帮我想创意", "给我推荐", "做一套素材", "品牌内容", "广告创意", "社媒素材". Spends MakeMidas credits only after the user picks a direction.
 license: MIT
 ---
 
@@ -55,8 +55,14 @@ or faster. Recommend one and say why. Then wait for the user's pick.
   library file such as the product.
 - Clips: `makemidas-video`, with the same `--brand`, `--character` and
   `--ref`.
-- Several shots, a story, an ad: `makemidas-film` (`--brand <id>`); it asks
-  for approval of frames and film at the price shown.
+- Several shots, a story, an ad: `makemidas-film` (`--brand <id>`,
+  `--characters <id,…>`); `--style social` for TikTok, Reels and Shorts. It
+  asks for approval of frames and film at the price shown.
+- Words that must be exact (a headline, a price, a quote, a link preview, a
+  name caption): `makemidas-templates`. Templates take the brand's colors,
+  fonts and logo, and render in a second; free within the daily allowance.
+- A presenter or spokesperson talking to camera: `makemidas-avatar`, with a
+  saved character and a voiceover.
 - Sound: `makemidas-music` for a jingle or bed, `makemidas-voiceover` for
   narration in a voice that fits the tone.
 
@@ -77,8 +83,9 @@ unsure.
   TikTok and Shorts; 1:1 or 4:5 for feeds; 16:9 for YouTube and sites;
   leave room for the headline the user will add.
 - Let the brand's don'ts win over a clever idea. Keep text, prices and
-  logos for the user's own layout tools; models can misspell and redraw
-  logos.
+  logos out of image prompts (models misspell and redraw them): put them on
+  with a template (`makemidas render`, or the user's own HTML with
+  `makemidas html`), using the generated image as its photo.
 - Motion: one subject, one action per clip; simple camera moves (slow push,
   pan, orbit) look better than busy ones.
 
@@ -88,7 +95,9 @@ unsure.
   cost; keep to one output while exploring.
 - Don't make real people, competitors' logos or trademarked characters
   without the user's rights to them.
+- New files the user hands over (a logo, a product photo) go into the
+  library once: `makemidas assets upload <file> --tag <tag>`.
 - In ChatGPT, Claude or another MCP client, the MakeMidas MCP tools
   `get_brand`, `list_brands`, `list_characters`, `search_assets` and
-  `search_examples` give the same context, and the generate and film tools
-  take `brand_id`, `character_id` and `asset_ids`.
+  `search_examples` give the same context, and the generate, template and
+  film tools take `brand_id`, `character_id` and `asset_ids`.

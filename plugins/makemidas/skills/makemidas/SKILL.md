@@ -1,6 +1,6 @@
 ---
 name: makemidas
-description: Set up and use the MakeMidas CLI, which makes AI images, videos, songs, sound effects, voiceovers and transcripts and edits pictures and clips with the user's MakeMidas credits (Nano Banana, GPT Image, Seedream, Flux, Seedance, Kling, Veo, Wan, Suno, Lyria, Gemini TTS, Whisper…). Use to install or sign in to the CLI, check credits, plans or model prices, list or delete past generations, or when a request mixes several kinds of media; for one clear task prefer the focused skill (makemidas-image, makemidas-video, makemidas-film, makemidas-music, makemidas-sound-effects, makemidas-voiceover, makemidas-transcribe, makemidas-edit, makemidas-creative-director). Spends the user's MakeMidas credits.
+description: Set up and use the MakeMidas CLI, which makes AI images, videos, short films, songs, sound effects, voiceovers, talking avatars and transcripts, renders HTML templates, and edits pictures and clips with the user's MakeMidas credits (Nano Banana, GPT Image, Seedream, Flux, Seedance, Kling, Veo, Wan, Suno, Lyria, Gemini TTS, Whisper…). Use to install or sign in to the CLI, check credits, plans or model prices, list or delete past generations, keep files in the asset library, or when a request mixes several kinds of media; for one clear task prefer the focused skill (makemidas-image, makemidas-video, makemidas-film, makemidas-templates, makemidas-avatar, makemidas-music, makemidas-sound-effects, makemidas-voiceover, makemidas-transcribe, makemidas-edit, makemidas-creative-director). Spends the user's MakeMidas credits.
 license: MIT
 ---
 
@@ -15,13 +15,15 @@ stdout, progress to stderr. Every command takes `--json`.
 | The user wants | Skill | Command |
 |---|---|---|
 | An image, an edit of a picture, or models side by side | `makemidas-image` | `image`, `compare` |
+| Exact text: an OG image, quote card, banner, lower third, title card, or their own HTML as an image or animated video | `makemidas-templates` | `templates`, `render`, `html`, `template save` |
 | A video clip, or a picture animated | `makemidas-video` | `video` |
 | A song, jingle or instrumental | `makemidas-music` | `music` |
 | A sound effect or loop | `makemidas-sound-effects` | `sfx` |
 | A voiceover from text | `makemidas-voiceover` | `speech` |
+| A photo that talks: presenter, spokesperson, UGC ad | `makemidas-avatar` | `avatar` |
 | A transcript or subtitles from audio or video | `makemidas-transcribe` | `transcribe` |
 | A background removed, an image or clip upscaled | `makemidas-edit` | `remove-bg`, `upscale`, `upscale-video` |
-| A short film, ad or multi-shot video, assembled | `makemidas-film` | `film` |
+| A short film, ad, TikTok/Reels video or multi-shot video, assembled | `makemidas-film` | `film` |
 | Ideas, a campaign or a set of on-brand pieces | `makemidas-creative-director` | `brands`, `characters`, `assets`, then the others |
 
 If only this skill is installed, the commands below and `makemidas --help`
@@ -64,8 +66,10 @@ makemidas models <id> --json             # one model: options, defaults, prices
 makemidas estimate video "the waves roll in" -d 5 --audio --json
 ```
 
-Every generation costs credits, at the same prices as the website. There are
-no free credits: they come from a monthly plan or a one-time credit pack.
+Every generation costs credits, at the same prices as the website. A new
+account gets free credits once its email is verified; after that they come
+from a monthly plan or a one-time credit pack. Template images have a free
+daily allowance (`makemidas templates` shows what is left).
 `estimate <command>` prices any request with that command's options and
 charges nothing; `--max-credits <n>` on a generating command prices it first
 and stops (exit 4, nothing charged) when it costs more than `n`.
@@ -79,6 +83,17 @@ makemidas delete <id> --yes              # deletes it and its files, no refund
 ```
 
 Only delete what the user asked to delete.
+
+## 5. The asset library
+
+Files kept in the user's library can be used in any generation as
+`--ref asset:<id>`, in templates as `--set field=asset:<id>`, and in films.
+
+```bash
+makemidas assets --q "logo" --kind image --json
+makemidas assets upload logo.png product.jpg --tag brand --json
+makemidas assets delete <id> --yes       # only when the user asks
+```
 
 ## Exit codes
 
