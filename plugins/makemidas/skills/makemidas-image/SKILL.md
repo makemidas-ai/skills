@@ -64,6 +64,14 @@ Exit 2: bad input (check `makemidas models <id>`). 3: signed out. 4: not
 enough credits or a plan limit (nothing charged). 5: the model refused or
 failed (refunded): change the prompt or model. 6: network; retry once.
 
+## Exact text
+
+Headlines, prices, quotes, link previews and logos come out wrong from image
+models. Make the picture here without text, then lay the words on with a
+template or the user's own HTML (the makemidas-templates skill):
+`makemidas render announcement --set headline="…" --set image=generation:<id>`
+(`makemidas template <id>` lists each template's fields).
+
 ## Show the result
 
 Show the user the saved files (open or embed them if your environment can).

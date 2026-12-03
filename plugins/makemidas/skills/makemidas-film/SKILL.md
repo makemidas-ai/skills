@@ -1,6 +1,6 @@
 ---
 name: makemidas-film
-description: Make a short film, ad or multi-shot video with the MakeMidas CLI film projects - a brief becomes a script and storyboard, the user approves the first frames and then the film at the credits shown, and MakeMidas generates every shot (Seedance, Kling, Veo...), the voiceover and music and assembles one MP4; or download the pieces and a timeline to cut it yourself with ffmpeg. Use when the user wants a short film, a video ad, a trailer, a product story, an explainer with several scenes, or a storyboard turned into video; also for "做一部短片", "做个广告片", "分镜", "多镜头视频". For one clip use makemidas-video. Spends the user's MakeMidas credits, approved stage by stage.
+description: Make a short film, ad, short vertical social video (TikTok, Reels, Shorts) or multi-shot video with the MakeMidas CLI film projects - a brief becomes a script and storyboard, the user approves the first frames and then the film at the credits shown, and MakeMidas generates every shot (Seedance, Kling, Veo...), talking shots lip-synced to a cast character, the voiceover and music, burns in subtitles, adds title and end cards and name captions, and assembles one MP4; or download the pieces and a timeline to cut it yourself with ffmpeg. Use when the user wants a short film, a video ad, a TikTok or Reels video, a trailer, a product story, an explainer with several scenes, or a storyboard turned into video; also for "做一部短片", "做个广告片", "短视频", "分镜", "多镜头视频". For one clip use makemidas-video. Spends the user's MakeMidas credits, approved stage by stage.
 license: MIT
 ---
 
@@ -18,7 +18,8 @@ user approved:
 
 ## Before you start
 
-1. `makemidas --version` (0.3.0 or later has `film`). If missing, use
+1. `makemidas --version` (0.4.0 or later has `--style`, subtitles, cards
+   and talking shots; 0.3.0 has `film`). If missing, use
    `npx -y @makemidas/cli` in its place (Node.js 20+).
 2. `makemidas auth status --json`; exit 3 means signed out: `makemidas auth
    login`, or `MAKEMIDAS_API_KEY` from the user. Never print the key.
@@ -39,23 +40,51 @@ makemidas film new "<brief>" --seconds 20 --aspect 9:16 --max-credits 40 --json
 ```
 
 - `--seconds` 10-120 (about how long; the model picks clip lengths the video
-  model makes).
+  model makes). Left out: 30, or 15 for a social video.
+- `--style social` for TikTok, Reels or Shorts: the script is written to
+  stop the scroll (a format viewers know with one surprise, a question in
+  the first two seconds, no pitch; the product may appear as a prop, but no
+  logo or claim), vertical 9:16, about 15 seconds, subtitles on. `--style
+  film` (default) tells a story.
+- Finish: `--subtitles on|off` burns the voiceover in as subtitles;
+  `--title-card` and `--end-card` take `on`, `off` or a title, for an
+  animated card at the film's size (its text defaults to the film title and
+  the brand name; 1 credit per started 5 seconds each, approved with the
+  film); `--lower-thirds on` shows each speaker's name the first time they
+  speak (within the day's free template renders).
+- Cast: `--characters <id,…>` adds up to 4 saved characters (`makemidas
+  characters --json`); shots can then use them by `characterId`.
 - Cheapest useful settings for a first cut: `--video-model
   bytedance/seedance-2.0-mini -r 480p --frame-model
   black-forest-labs/flux-3-image-klein --music-model none`. Better looks
   cost more; check `makemidas models video --json` for per-second prices.
 - Other settings: `--text-model`, `--speech-model`, `--voice <id|default>`,
   `--music-model`, `--music-prompt`, `--transition cut|fade|crossfade`,
-  `--clip-audio`, `--brand <id|none>`.
+  `--clip-audio`, `--brand <id|none>` (left out: the default brand),
+  `--avatar-model` (talking shots).
+- If the script model is not served in the user's region, the write fails
+  with its credits returned and a suggested model: rerun with
+  `--text-model <suggested>`.
 - `--no-write` creates the project without writing; `makemidas film write
   <id> --max-credits 40` writes (or rewrites) it later.
 
 Show the user the script and the shots (`makemidas film get <id>`), and
-offer changes. To edit, write the whole storyboard to a JSON file (a list of
+offer changes. The script model also returns a self-check
+(`settings.storyboardCheck` in `film get <id> --json`: the question the
+opening raises, the shot that pays it off, the one surprise, the feeling, a
+one-sentence retell). Read it: if it says there is no surprise or the
+answer to the opening is obvious, rewrite the brief and write again before
+approving frames. To edit, write the whole storyboard to a JSON file (a list of
 shots with `prompt` and `duration`; keep each shot's `id` to keep its frame)
 and run `makemidas film update <id> --file shots.json`. Shot prompts work best
 in English, self-contained, repeating the same character and style words in
 every shot.
+
+A talking shot (`"type": "talking"`, with a `characterId` from the cast and
+a `voiceover` line) has that character say the line to camera: its frame is
+drawn facing the camera and the avatar model lip-syncs it in place of a
+video clip, priced per second of the line. A line longer than the avatar
+model takes is refused, so split long lines over shots.
 
 ## 2. Approve the frames
 
@@ -79,8 +108,10 @@ makemidas film approve <id> film --quoted-credits <pendingCredits> --wait -o . -
 ```
 
 `--wait` follows the clips, the voiceover, the music and the assembly
-(default 15 minutes, `--timeout <min>`), and saves `film-<id>.mp4` when it
-is done. To not block your shell, leave out `--wait` and run `makemidas film
+(default 15 minutes, `--timeout <min>`), and saves `film-<id>.mp4` (and
+`film-<id>.srt` when it has subtitles) when it is done. Assembling is free,
+up to 5 renders per film in any 24 hours; a change to subtitles or music or
+a redone shot renders again. To not block your shell, leave out `--wait` and run `makemidas film
 get <id> --wait -o .` later (in the background). While the film assembles,
 poll every 5-10 seconds: each check moves the render along.
 
@@ -97,12 +128,18 @@ poll every 5-10 seconds: each check moves the render along.
 makemidas film download <id> --pieces -o ./cut
 ```
 
-saves every clip, voiceover and the music and `timeline.json` (each piece's
-`start`, `duration` and local `file`, plus `transition` and a `howTo`). Trim
+saves every clip (`title-card`, `clip-<n>`, `end-card`), voiceover and the
+music and `timeline.json` (each piece's `kind`, `start`, `duration` and
+local `file`, plus `transition` and a `howTo`). A clip marked `talking`
+already carries its line as sound: keep its sound and skip that voiceover,
+or the other way round. Trim
 each clip to its duration, join them (`concat`, or `xfade` for fades), lay
 each voiceover at its start (`adelay`), put the music under at about 0.3
-volume (`amix`), and encode H.264 + AAC. Do this when the user wants
-subtitles, a logo end card, their own music, or a different cut.
+volume (`amix`), and encode H.264 + AAC. Do this when the user wants their
+own music, a different cut or an edit MakeMidas doesn't make.
+
+To share the film, the user asks for a share link on the film's page on
+makemidas.com (`webUrl`); links go live after a review.
 
 ## Prices and rules
 

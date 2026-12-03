@@ -9,7 +9,7 @@
     {
       "name": "makemidas",
       "source": "./plugins/makemidas",
-      "description": "Make AI images, videos, music, sound effects, voiceovers, transcripts and short films with your MakeMidas credits: the MakeMidas MCP server plus ten CLI skills"
+      "description": "Make AI images, videos, short films, music, sound effects, voiceovers, talking avatars, transcripts and template images with your MakeMidas credits: the MakeMidas MCP server plus twelve CLI skills"
     }
   ]
 }

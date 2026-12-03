@@ -51,3 +51,6 @@ network; retry once. 7: still generating.
 
 Only make a voiceover the user may publish. Don't present synthetic speech
 as a real person's own recording.
+
+To have a face say it, pass the saved file to `makemidas avatar <photo>
+<file>` (the makemidas-avatar skill).

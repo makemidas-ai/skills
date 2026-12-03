@@ -44,6 +44,9 @@ background on the server: the CLI waits and saves the result, or use
 Inputs can be files or links. `--out <dir>`, `--force`, `--no-download` and
 `--max-credits <n>` work as on every generating command.
 
+A talking video from a photo and a voice track is the makemidas-avatar
+skill (`makemidas avatar`).
+
 ## Errors
 
 Exit 2: bad input (unsupported or too large file, clip too long). 3: signed
