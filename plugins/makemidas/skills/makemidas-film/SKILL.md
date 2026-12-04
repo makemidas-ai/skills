@@ -122,6 +122,14 @@ poll every 5-10 seconds: each check moves the render along.
 - Paused (out of credits, exit 4): the user tops up, then `makemidas film
   resume <id>`.
 
+## A better cut, on the user's computer
+
+When the film is done and the user wants nicer captions (word by word,
+the spoken word lit), smoother pacing where a line outruns its shot, or any
+edit MakeMidas doesn't make, follow the makemidas-film-edit skill: `makemidas
+film edit <id>` writes a HyperFrames project from the same pieces, rendered
+locally for free.
+
 ## Cut it yourself
 
 ```bash

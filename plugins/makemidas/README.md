@@ -19,6 +19,7 @@ MakeMidas credits from Claude Code, Cursor and other agents.
 | `makemidas-image` | Images from a prompt or pictures; compare image models |
 | `makemidas-video` | Video clips from text, a first frame or first and last frames |
 | `makemidas-film` | Short films, ads and TikTok/Reels videos: script, storyboard, approved frames and clips, talking shots, subtitles, one assembled MP4 |
+| `makemidas-film-edit` | Re-cut a finished film on your computer with HyperFrames: word-by-word captions, slow push-ins instead of frozen frames, edits in plain words; free |
 | `makemidas-creative-director` | On-brand ideas from your brand, characters and asset library, then made |
 | `makemidas-templates` | Exact text: OG images, quote cards, lower thirds, title cards, your own HTML to an image or animated video |
 | `makemidas-avatar` | Talking avatars: a portrait lip-synced to a voice track |
