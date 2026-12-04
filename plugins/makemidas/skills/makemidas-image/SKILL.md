@@ -42,7 +42,8 @@ makemidas image "a poster for a jazz night" -r 4K --max-credits 60 --json
   saved character as the reference (`makemidas characters`). Use them when
   the user mentions their brand, product or a recurring character.
 - `--style <id>` (photo, cinematic, film, anime, …); `--enhance` lets
-  MakeMidas expand a short prompt.
+  MakeMidas rewrite a short prompt: leave it off when you wrote a full prompt
+  yourself, or it may change what you asked for.
 - `--out <dir>` picks the folder (default: current directory). Files are
   named `makemidas-<id>-<n>.<ext>`; existing files are kept unless `--force`.
   `--no-download` prints signed links (valid one hour) instead.
@@ -57,6 +58,10 @@ When you write or rewrite the prompt yourself, read
 [references/prompting.md](references/prompting.md) first: the order of a
 good prompt, giving each reference a role, and small fixes to an image you
 like. A prompt the user wrote and wants used as it is goes unchanged.
+
+For a person, mascot or presenter who must look the same across many images
+and clips, read [references/character-sheet.md](references/character-sheet.md)
+first.
 
 ## Compare models
 
@@ -102,5 +107,5 @@ exactly, faces and hands, the product's shape, label and logo, the aspect
 ratio, and that each reference did its job. Show the user the files (open or
 embed them if your environment can) and say plainly what is off, with the
 smallest fix. A clear model failure (text garbled, a reference ignored) is
-worth a `makemidas feedback --kind other --generation <id>` report; say that
+worth a `makemidas feedback --kind quality --generation <id>` report; say that
 you sent it.

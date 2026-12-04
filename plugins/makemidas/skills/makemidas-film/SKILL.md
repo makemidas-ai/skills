@@ -69,7 +69,9 @@ makemidas film new "<brief>" --seconds 20 --aspect 9:16 --max-credits 40 --json
   <id> --max-credits 40` writes (or rewrites) it later.
 
 Show the user the script and the shots (`makemidas film get <id>`), and
-offer changes. The script model also returns a self-check
+offer changes. Before you edit the shots, or when the user wants only a
+plan, read [references/storyboard.md](references/storyboard.md). The script
+model also returns a self-check
 (`settings.storyboardCheck` in `film get <id> --json`: the question the
 opening raises, the shot that pays it off, the one surprise, the feeling, a
 one-sentence retell). Read it: if it says there is no surprise or the
@@ -111,9 +113,10 @@ makemidas film approve <id> film --quoted-credits <pendingCredits> --wait -o . -
 (default 15 minutes, `--timeout <min>`), and saves `film-<id>.mp4` (and
 `film-<id>.srt` when it has subtitles) when it is done. Assembling is free,
 up to 5 renders per film in any 24 hours; a change to subtitles or music or
-a redone shot renders again. To not block your shell, leave out `--wait` and run `makemidas film
-get <id> --wait -o .` later (in the background). While the film assembles,
-poll every 5-10 seconds: each check moves the render along.
+a redone shot renders again. To not block your shell, leave out `--wait`
+and run `makemidas film get <id> --wait -o .` later (in the background).
+While the film assembles, poll every 5-10 seconds: each check moves the
+render along.
 
 - Redo one piece: `makemidas film redo <id> <shot> clip|voice --max-credits
   <n>` (a frame redo after approval also remakes that clip). After approval
