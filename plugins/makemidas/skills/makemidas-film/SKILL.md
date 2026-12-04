@@ -116,7 +116,9 @@ up to 5 renders per film in any 24 hours; a change to subtitles or music or
 a redone shot renders again. To not block your shell, leave out `--wait`
 and run `makemidas film get <id> --wait -o .` later (in the background).
 While the film assembles, poll every 5-10 seconds: each check moves the
-render along.
+render along. Before showing the film, look at a contact sheet of it:
+`makemidas frames film-<id>.mp4 --count 9` (free, needs FFmpeg), then open
+`film-<id>-frames/sheet.jpg`.
 
 - Redo one piece: `makemidas film redo <id> <shot> clip|voice --max-credits
   <n>` (a frame redo after approval also remakes that clip). After approval

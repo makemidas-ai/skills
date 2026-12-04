@@ -146,7 +146,8 @@ words are in. For voices, see makemidas-voiceover.
   user says so. Another take, a comparison or an upscale needs their ask too.
   An open-ended "keep trying" gets a number of tries agreed first.
 - Look at the result before calling it done (each skill says how): an image
-  against the request, a few frames of a clip. Say what is off. Don't claim
+  against the request, a clip's contact sheet from `makemidas frames
+  <clip>` (free, on this computer with FFmpeg). Say what is off. Don't claim
   you checked what you could not open, such as audio you cannot hear.
 - Don't generate images, videos or voices of real people without their
   consent, or content the user would not want stored in their account.
