@@ -75,7 +75,26 @@ daily allowance (`makemidas templates` shows what is left).
 charges nothing; `--max-credits <n>` on a generating command prices it first
 and stops (exit 4, nothing charged) when it costs more than `n`.
 
-## 4. Past generations
+## 4. Pick the model
+
+Left out, `--model` is the cheapest model the account may use. That fits a
+draft or a quick look, not every finished piece. Pick by what the piece needs,
+from what `makemidas models image|video --json` lists today: match the family
+by its label, and use only ids that list shows.
+
+| The piece needs | Image | Video |
+|---|---|---|
+| A cheap draft to agree the look | the default, or Flux 3 Klein | Seedance 2.0 Mini or another low-price model, at 480p |
+| A finished result | Nano Banana (2 or 2.1) | Seedance 2.5, Kling or Veo |
+| An edit of a photo, several references, a face or product kept | Nano Banana | Seedance with `--frame-mode reference` |
+| Words drawn inside the picture | GPT Image or Nano Banana Pro; exact words: makemidas-templates | put words on afterwards with makemidas-templates |
+| Sound with the clip | | a model whose listing has sound, with `--audio` |
+
+Use the model the user names. Say in one line which model you picked and why,
+with its price when it is more than a few credits. When the user is unsure,
+draft on a cheap model first, then make the final on a stronger one.
+
+## 5. Past generations
 
 ```bash
 makemidas list --json                    # recent generations and ids
@@ -85,7 +104,7 @@ makemidas delete <id> --yes              # deletes it and its files, no refund
 
 Only delete what the user asked to delete.
 
-## 5. The asset library
+## 6. The asset library
 
 Files kept in the user's library can be used in any generation as
 `--ref asset:<id>`, in templates as `--set field=asset:<id>`, and in films.
@@ -104,19 +123,33 @@ makemidas assets delete <id> --yes       # only when the user asks
 | 2 | bad input (unknown model, unsupported option, bad file) | fix the command; check `makemidas models <id>` |
 | 3 | not signed in or sign-in expired | `makemidas auth login`, or `MAKEMIDAS_API_KEY` |
 | 4 | not enough credits, a plan limit, too many running, or over `--max-credits` | show `makemidas credits`; plans at https://makemidas.com/pricing |
-| 5 | the model could not make it (credits refunded) | show the error; change the prompt or model before retrying |
-| 6 | network or server error | retry once, then report |
+| 5 | the model could not make it (credits refunded) | show the error and suggest a changed prompt or model; run again only when the user says so |
+| 6 | network or server error | a generating command may have started anyway: find it with `makemidas list --json` and fetch it with `get <id> --wait` before running it again; a read-only command can be retried once |
 | 7 | still running (`--no-wait`) | `makemidas get <id> --wait` |
 
 ## Rules
 
 - Generations spend the user's credits. Don't run batches, 4K, long clips or
   several outputs the user didn't ask for; price it first when unsure.
+- One request is one run. A run that failed, came out wrong or that the user
+  dislikes is not permission to run it again: say what happened, suggest the
+  change (prompt, model or settings) and its price, and run again when the
+  user says so. Another take, a comparison or an upscale needs their ask too.
+  An open-ended "keep trying" gets a number of tries agreed first.
+- Look at the result before calling it done (each skill says how): an image
+  against the request, a few frames of a clip. Say what is off. Don't claim
+  you checked what you could not open, such as audio you cannot hear.
 - Don't generate images, videos or voices of real people without their
   consent, or content the user would not want stored in their account.
 - Never print, log or copy tokens, `MAKEMIDAS_API_KEY` or the credentials
   file (`~/.config/makemidas/credentials.json`).
-- Bugs or requests for the MakeMidas team: `makemidas feedback "<message>"
-  --kind bug|feature|praise|other [--generation <id>]`, when the user agrees.
+- Tell the MakeMidas team what goes wrong, without waiting to be asked: a
+  bug, a confusing error or option, or a result clearly short of the request
+  (misspelled text, a broken face, an ignored reference). Send one report per
+  problem with what was asked, what came out and the model:
+  `makemidas feedback "<message>" --kind bug|other --generation <id>`, and say
+  in one line that you sent it. Pass on the user's own wishes and praise
+  (`--kind feature|praise`) too. Skip it when the user says not to. Leave out
+  keys, personal details and private files. Feedback is not a refund request.
 - In ChatGPT, Claude or another MCP client, the MakeMidas MCP server
   (`https://makemidas.com/api/mcp`) does the same without the CLI.

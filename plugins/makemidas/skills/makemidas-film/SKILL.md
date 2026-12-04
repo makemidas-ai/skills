@@ -156,7 +156,10 @@ makemidas.com (`webUrl`); links go live after a review.
   a changed price answers `price_changed` and charges nothing.
 - Exit codes: 2 bad input or nothing to approve, 3 signed out, 4 not enough
   credits / paused / over `--max-credits`, 5 a piece or the assembly failed,
-  6 network, 7 still working.
+  6 network, 7 still working. After 6, run `makemidas film get <id> --json`
+  to see what started before approving or redoing anything again.
+- A failed or disliked shot is not permission to redo it: show it, suggest
+  the fix and its price, and run `film redo` when the user says so.
 - Don't put real people in films without their consent.
 - In ChatGPT, Claude or another MCP client, the MakeMidas MCP tools
   `create_film_project`, `get_film_project`, `update_storyboard`,

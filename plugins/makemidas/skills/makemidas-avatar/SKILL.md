@@ -66,8 +66,11 @@ avatars are never watermarked.
   consent. Never a public figure or a private person without consent.
 - Exit 2: bad input (a track too long for the model, a wrong format, both a
   photo and `--character`). 3: signed out. 4: not enough credits or over
-  `--max-credits` (nothing charged). 5: failed (refunded). 6: network; retry
-  once. 7: still rendering.
+  `--max-credits` (nothing charged). 5: failed (refunded): tell the user and
+  suggest a change; run again only on their yes. 6: network or server
+  error: it may have started anyway, so look for it with `makemidas list
+  --json` and fetch it with `makemidas get <id> --wait` before running the
+  command again. 7: still rendering.
 - A short film with several talking shots belongs in makemidas-film
   (talking shots in the storyboard).
 - In ChatGPT, Claude or another MCP client, the MCP tool

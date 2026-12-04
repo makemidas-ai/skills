@@ -44,8 +44,14 @@ The CLI waits and saves the audio; `--no-wait` and
 ## Errors
 
 Exit 2: bad input (an unknown voice, text too long). 3: signed out. 4: not
-enough credits or no plan (nothing charged). 5: failed (refunded). 6:
-network; retry once. 7: still generating.
+enough credits or no plan (nothing charged). 5: failed (refunded): tell the
+user and suggest a change. 6: network or server error: it may have started
+anyway, so look for it with `makemidas list --json` and fetch it with
+`makemidas get <id> --wait` before running the command again. 7: still
+generating.
+
+A run that failed or disappoints is not permission for another: suggest the
+change and its price, and wait for the user's yes.
 
 ## Rules
 

@@ -25,7 +25,8 @@ makemidas sfx "soft rain on a tin roof" --loop --bpm 90 --json
 ```
 
 - Describe the sound itself: the source, the material, the space, how it
-  starts and ends.
+  starts and ends. When you write the prompt yourself, read
+  [references/prompting.md](references/prompting.md) first.
 - `--loop` makes a seamless loop, and `--bpm <40-240>` sets its tempo
   (models that loop).
 - The model sets the length; there is no `--duration` for `sfx`.
@@ -38,5 +39,10 @@ The CLI waits and saves the files; `--no-wait` and
 ## Errors
 
 Exit 2: bad input. 3: signed out. 4: not enough credits or no plan (nothing
-charged). 5: failed (refunded). 6: network; retry once. 7: still
-generating.
+charged). 5: failed (refunded): tell the user and suggest a change. 6:
+network or server error: it may have started anyway, so look for it with
+`makemidas list --json` and fetch it with `makemidas get <id> --wait` before
+running the command again. 7: still generating.
+
+A run that failed or disappoints is not permission for another: suggest the
+change and its price, and wait for the user's yes.
