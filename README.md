@@ -51,4 +51,9 @@ Or add only the MCP server:
 claude mcp add --transport http makemidas https://makemidas.com/api/mcp
 ```
 
+## Developing the skills
+
+Run `node scripts/check.mjs` before a release: it checks each skill's front
+matter, links and line length, and that every manifest carries one version.
+
 Docs: https://makemidas.com/skills · https://makemidas.com/developers · License: MIT

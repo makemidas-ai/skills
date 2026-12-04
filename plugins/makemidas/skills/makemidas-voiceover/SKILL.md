@@ -29,7 +29,9 @@ makemidas speech "$(cat script.txt)" --out audio --json
 ```
 
 - The text is read exactly as written: pass the user's words, not a
-  description of them.
+  description of them. When you choose the voice or prepare the script,
+  read [references/prompting.md](references/prompting.md) first: casting,
+  pauses, numbers and names, length, Chinese, and a short audition first.
 - `--voice <id>`: a voice of the model. `makemidas models <model-id> --json`
   lists the voices; `makemidas models audio --json` lists the speech models.
 - `--delivery <words>` (Gemini TTS): how to read it, e.g. "excited, fast",

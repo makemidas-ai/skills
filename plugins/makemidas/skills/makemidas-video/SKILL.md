@@ -58,8 +58,9 @@ When a face, product, outfit or place must look a certain way, or several
 clips must match, or you write the prompt yourself, read
 [references/prompting.md](references/prompting.md) first: making the first
 frame as an image before animating it, one look line for clips that belong
-together, and the order of a good motion prompt. A prompt the user wrote
-and wants used as it is goes unchanged.
+together, the order of a good motion prompt, and how to get speech into a
+clip. A prompt the user wrote and wants used as it is goes unchanged; leave
+`--enhance` off when you wrote the prompt yourself.
 
 ## Waiting
 
@@ -100,5 +101,5 @@ Check the face, product and text against the references, hands and bodies,
 the camera move, and the last frame. Without FFmpeg, say you could not look
 at it. Show the user the saved file path (play or embed it if your
 environment can) and say plainly what is off. A clear model failure is worth
-a `makemidas feedback --kind other --generation <id>` report; say that you
+a `makemidas feedback --kind quality --generation <id>` report; say that you
 sent it.

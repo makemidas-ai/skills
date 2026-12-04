@@ -61,6 +61,7 @@ Exit code 3 means not signed in. Either:
 
 ```bash
 makemidas credits --json                 # balance, plan, expiring credits
+makemidas credits activity --generation <id>   # what one generation charged and refunded
 makemidas credits buy                    # links and prices; opens nothing
 makemidas models --json                  # or: models image|video|audio|transcription|edit
 makemidas models <id> --json             # one model: options, defaults, prices
@@ -124,8 +125,16 @@ makemidas assets delete <id> --yes       # only when the user asks
 | 3 | not signed in or sign-in expired | `makemidas auth login`, or `MAKEMIDAS_API_KEY` |
 | 4 | not enough credits, a plan limit, too many running, or over `--max-credits` | show `makemidas credits`; plans at https://makemidas.com/pricing |
 | 5 | the model could not make it (credits refunded) | show the error and suggest a changed prompt or model; run again only when the user says so |
-| 6 | network or server error | a generating command may have started anyway: find it with `makemidas list --json` and fetch it with `get <id> --wait` before running it again; a read-only command can be retried once |
+| 6 | network or server error (CLI 0.6.0 already asked again three times with the same request key) | a generating command may have started anyway: find it with `makemidas list --json` and fetch it with `get <id> --wait` before running it again; a read-only command can be retried once |
 | 7 | still running (`--no-wait`) | `makemidas get <id> --wait` |
+
+## Languages
+
+Talk with the user in their language. Text that must appear or be spoken
+(a headline, a quote, a script, lyrics) stays exactly as the user wrote it,
+in its own script. Descriptions for image and video models can be English,
+which they follow best; say in them which language any visible or spoken
+words are in. For voices, see makemidas-voiceover.
 
 ## Rules
 
@@ -147,8 +156,9 @@ makemidas assets delete <id> --yes       # only when the user asks
   bug, a confusing error or option, or a result clearly short of the request
   (misspelled text, a broken face, an ignored reference). Send one report per
   problem with what was asked, what came out and the model:
-  `makemidas feedback "<message>" --kind bug|other --generation <id>`, and say
-  in one line that you sent it. Pass on the user's own wishes and praise
+  `makemidas feedback "<message>" --kind bug|quality --generation <id>`
+  (`quality` needs CLI 0.6.0; older CLIs take `other`), and say in one line
+  that you sent it. Pass on the user's own wishes and praise
   (`--kind feature|praise`) too. Skip it when the user says not to. Leave out
   keys, personal details and private files. Feedback is not a refund request.
 - In ChatGPT, Claude or another MCP client, the MakeMidas MCP server

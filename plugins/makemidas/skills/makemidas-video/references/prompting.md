@@ -45,3 +45,19 @@ Example, with a first frame:
 `--frame-mode reference` treats the images as references, not frames: name
 what each one gives ("the woman from the first image, holding the bottle
 from the second"). Two to four strong references are enough.
+
+## Speech in a clip
+
+Pick one way per clip where someone talks:
+
+- **The video model speaks** (`--audio` on a model whose listing has sound):
+  quote the line and name who says it. Quick, but the model invents the
+  voice, and it can change from clip to clip. Fine for a one-off.
+- **An exact or recurring voice with a face on screen:** make the line
+  first with makemidas-voiceover, then lip-sync a portrait or a clean frame
+  to it with makemidas-avatar. For several talking shots in one piece, use
+  makemidas-film with talking shots.
+- **Narration with no one speaking on screen:** prompt the clip with "no
+  dialogue, no music", make the voiceover separately, and lay it on the
+  clip (on the user's computer with FFmpeg, or in a film). Make one music
+  track for the whole piece instead of music in every clip.
