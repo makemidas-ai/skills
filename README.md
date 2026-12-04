@@ -16,6 +16,7 @@ Claude.
 | [`makemidas-image`](plugins/makemidas/skills/makemidas-image) | Images from a prompt or pictures; compare image models |
 | [`makemidas-video`](plugins/makemidas/skills/makemidas-video) | Video clips from text, a first frame or first and last frames |
 | [`makemidas-film`](plugins/makemidas/skills/makemidas-film) | Short films, ads and TikTok/Reels videos: script, storyboard, approved frames and clips, talking shots, subtitles, one assembled MP4 |
+| [`makemidas-film-edit`](plugins/makemidas/skills/makemidas-film-edit) | Re-cut a finished film on your computer with HyperFrames: word-by-word captions, slow push-ins instead of frozen frames, edits in plain words; free |
 | [`makemidas-creative-director`](plugins/makemidas/skills/makemidas-creative-director) | On-brand ideas from your brand, characters and asset library, then made |
 | [`makemidas-templates`](plugins/makemidas/skills/makemidas-templates) | Exact text: OG images, quote cards, lower thirds, title cards, and your own HTML as images or CSS-animated videos |
 | [`makemidas-avatar`](plugins/makemidas/skills/makemidas-avatar) | Talking avatars: a portrait lip-synced to a voice track, for presenters and UGC ads |
@@ -25,7 +26,7 @@ Claude.
 | [`makemidas-transcribe`](plugins/makemidas/skills/makemidas-transcribe) | Transcripts and subtitles |
 | [`makemidas-edit`](plugins/makemidas/skills/makemidas-edit) | Background removal, image and video upscaling |
 
-The [`makemidas`](plugins/makemidas) plugin bundles all twelve skills and
+The [`makemidas`](plugins/makemidas) plugin bundles all thirteen skills and
 the MakeMidas MCP server.
 
 ## Install
