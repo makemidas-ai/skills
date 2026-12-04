@@ -65,6 +65,7 @@ makemidas credits activity --generation <id>   # what one generation charged and
 makemidas credits buy                    # links and prices; opens nothing
 makemidas models --json                  # or: models image|video|audio|transcription|edit
 makemidas models <id> --json             # one model: options, defaults, prices
+makemidas examples "red fox" --kind image --json   # real results with their model and prompt; free
 makemidas estimate video "the waves roll in" -d 5 --audio --json
 ```
 
@@ -79,9 +80,11 @@ and stops (exit 4, nothing charged) when it costs more than `n`.
 ## 4. Pick the model
 
 Left out, `--model` is the cheapest model the account may use. That fits a
-draft or a quick look, not every finished piece. Pick by what the piece needs,
-from what `makemidas models image|video --json` lists today: match the family
-by its label, and use only ids that list shows.
+draft or a quick look, not every finished piece. Pick by what the piece needs:
+`makemidas models image --for final --json` lists the image models good for a
+finished piece (`--for draft|final|edit|text|references|first-last|sound`,
+CLI 0.8.0; each model's `uses` say the same). Use only ids that list shows;
+the table is the same advice by family.
 
 | The piece needs | Image | Video |
 |---|---|---|

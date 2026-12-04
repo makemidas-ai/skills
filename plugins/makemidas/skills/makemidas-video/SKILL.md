@@ -32,9 +32,11 @@ makemidas video "the two friends wave" --ref a.png --ref b.png --frame-mode refe
 - `--model <id>`: from `makemidas models video --json`, which lists each
   model's resolutions, lengths, frame modes, sound and per-second price.
   `makemidas models <id>` shows one model. Left out, the cheapest runs: fine
-  for a draft. For a finished clip pick by need, matching the family by its
-  label: Seedance 2.5, Kling or Veo for a finished look; Seedance with
-  `--frame-mode reference` to keep faces or a product from several images;
+  for a draft. For a finished clip pick by need: `makemidas models video
+  --for final|draft|references|first-last|sound --json` lists the models
+  good for it (CLI 0.8.0). By family: Seedance 2.5, Kling or Veo for a
+  finished look; Seedance with `--frame-mode reference` to keep faces or a
+  product from several images;
   a model whose listing has sound when the clip needs it; Seedance 2.0 Mini
   at 480p for a cheap draft. Use the model the user names, and say which one
   you picked and what it costs.
