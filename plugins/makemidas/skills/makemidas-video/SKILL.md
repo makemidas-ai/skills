@@ -90,15 +90,17 @@ price, and wait for the user's yes.
 
 ## Check and show the result
 
-Look at the clip before handing it over. With FFmpeg, take a few frames and
-open them:
+Look at the clip before handing it over. Make stills and a contact sheet
+on the user's computer (free, needs FFmpeg) and open the sheet:
 
 ```bash
-for t in 0.5 2.5 4.5; do ffmpeg -loglevel error -ss $t -i clip.mp4 -frames:v 1 frame-$t.jpg; done
+makemidas frames clip.mp4 --json     # clip-frames/sheet.jpg and 01.jpg…06.jpg
 ```
 
+`--count` takes 1-16 stills (default 6). Before CLI 0.7.0, take them with
+FFmpeg: `ffmpeg -loglevel error -ss 2.5 -i clip.mp4 -frames:v 1 f.jpg`.
 Check the face, product and text against the references, hands and bodies,
-the camera move, and the last frame. Without FFmpeg, say you could not look
+the camera move, and the last still. Without FFmpeg, say you could not look
 at it. Show the user the saved file path (play or embed it if your
 environment can) and say plainly what is off. A clear model failure is worth
 a `makemidas feedback --kind quality --generation <id>` report; say that you
