@@ -31,7 +31,13 @@ makemidas video "the two friends wave" --ref a.png --ref b.png --frame-mode refe
 
 - `--model <id>`: from `makemidas models video --json`, which lists each
   model's resolutions, lengths, frame modes, sound and per-second price.
-  Leave it out for the cheapest. `makemidas models <id>` shows one model.
+  `makemidas models <id>` shows one model. Left out, the cheapest runs: fine
+  for a draft. For a finished clip pick by need, matching the family by its
+  label: Seedance 2.5, Kling or Veo for a finished look; Seedance with
+  `--frame-mode reference` to keep faces or a product from several images;
+  a model whose listing has sound when the clip needs it; Seedance 2.0 Mini
+  at 480p for a cheap draft. Use the model the user names, and say which one
+  you picked and what it costs.
 - `--duration <s>` (`-d`): a length the model lists. `--resolution
   480p|720p|1080p` (as the model offers). `--aspect` `16:9`, `9:16`, `1:1`, …
 - `--audio`: add sound on models that support it; some add sound to every
@@ -39,8 +45,21 @@ makemidas video "the two friends wave" --ref a.png --ref b.png --frame-mode refe
 - `--ref`: one image is the first frame, two are the first and last frame.
   `--frame-mode reference` uses them as references instead (models that
   list it, such as Seedance).
+- `--ref <file|url|asset:<id>>`: `asset:<id>` is a file in the user's
+  library (`makemidas assets`). `--character <id>` uses a saved character as
+  the reference (`makemidas characters`); `--brand <id|default>` adds a
+  saved brand's look and tone (`makemidas brands`).
 - `--max-credits <n>` prices the clip first and stops (exit 4, nothing
   charged) if it costs more.
+
+## Plan the clip and write the prompt
+
+When a face, product, outfit or place must look a certain way, or several
+clips must match, or you write the prompt yourself, read
+[references/prompting.md](references/prompting.md) first: making the first
+frame as an image before animating it, one look line for clips that belong
+together, and the order of a good motion prompt. A prompt the user wrote
+and wants used as it is goes unchanged.
 
 ## Waiting
 
@@ -58,10 +77,28 @@ makemidas get <id> --wait --json            # run in the background
 Exit 2: bad input, such as a length or resolution the model doesn't offer
 (check `makemidas models <id>`). 3: signed out. 4: not enough credits, no
 plan, or too many running (nothing charged). 5: the model refused or failed
-(refunded): change the prompt or model. 6: network; retry once. 7: still
+(refunded): tell the user and suggest a changed prompt or model; run again
+only when they say so. 6: network or server error: the clip may have
+started anyway, so look for it with `makemidas list --json` and follow it
+with `makemidas get <id> --wait` before running the command again. 7: still
 rendering: `makemidas get <id> --wait`.
 
-## Show the result
+One request is one clip. A clip that came out wrong, or that the user
+dislikes, is not permission for another take: suggest the change and its
+price, and wait for the user's yes.
 
-Show the user the saved file path, and play or embed it if your environment
-can.
+## Check and show the result
+
+Look at the clip before handing it over. With FFmpeg, take a few frames and
+open them:
+
+```bash
+for t in 0.5 2.5 4.5; do ffmpeg -loglevel error -ss $t -i clip.mp4 -frames:v 1 frame-$t.jpg; done
+```
+
+Check the face, product and text against the references, hands and bodies,
+the camera move, and the last frame. Without FFmpeg, say you could not look
+at it. Show the user the saved file path (play or embed it if your
+environment can) and say plainly what is off. A clear model failure is worth
+a `makemidas feedback --kind other --generation <id>` report; say that you
+sent it.

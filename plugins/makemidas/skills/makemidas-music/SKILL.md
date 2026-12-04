@@ -24,7 +24,10 @@ makemidas music "slow acoustic ballad, soft female vocal" --lyrics "$(cat lyrics
 makemidas music "lo-fi hip hop, dusty piano, vinyl crackle" --instrumental --json
 ```
 
-- The prompt describes the style: genre, mood, instruments, voice, tempo.
+- The prompt describes the music: what it is for, genre, tempo,
+  instruments, how it unfolds, the voice. When you write it yourself, read
+  [references/prompting.md](references/prompting.md) first. Describe the
+  sound, never a named artist or song.
 - `--lyrics <text>`: words to sing. Without it, models that write lyrics
   write their own.
 - `--instrumental`: no vocals (models that offer it).
@@ -41,8 +44,13 @@ Tracks take one to a few minutes; the CLI waits and saves them. Use
 
 Exit 2: bad input (an option the model doesn't take). 3: signed out. 4: not
 enough credits or no plan (nothing charged). 5: the model refused or failed
-(refunded): change the prompt or lyrics. 6: network; retry once. 7: still
-generating.
+(refunded): tell the user and suggest a changed prompt or lyrics. 6: network
+or server error: it may have started anyway, so look for it with `makemidas
+list --json` and fetch it with `makemidas get <id> --wait` before running
+the command again. 7: still generating.
+
+A run that failed or disappoints is not permission for another: suggest the
+change and its price, and wait for the user's yes.
 
 ## Rules
 

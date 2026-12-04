@@ -1,0 +1,47 @@
+# Planning and writing a video prompt
+
+Read this when you plan a clip or write its prompt yourself. A prompt the
+user wrote and wants used as it is goes to the model unchanged.
+
+## Start from a picture
+
+When a face, a product, an outfit or a place must look a certain way, make
+or pick the first frame as an image first (makemidas-image, at the clip's
+aspect ratio, with the same references), show it to the user, and animate
+that frame with `--ref`. The video model then moves a picture the user has
+seen instead of inventing one. Skip this when the user asks for text to
+video or hands you the frame. Say first that the plan includes that image
+and what it costs.
+
+For several clips that belong together, write one look line (palette,
+light, lens, medium) and paste it word for word into every frame and clip
+prompt, and reuse the same references. A short film with several shots
+belongs in makemidas-film.
+
+## Write the prompt
+
+One subject action and one camera move per clip, described in the order
+they happen:
+
+1. The opening frame.
+2. What the subject does.
+3. How the camera moves.
+4. What moves around them (wind, water, a crowd).
+5. The sound, if any.
+6. How the clip ends.
+
+Simple moves (a slow push-in, a pan, an orbit) come out better than busy
+ones. With a first frame, describe the motion, not the picture again. Keep
+spoken lines short: about two words per second of clip, in quotes.
+
+Example, with a first frame:
+
+> The fox lifts its head from the snow and looks toward the camera. The
+> camera pushes in slowly. Fine snow starts to fall and drifts across the
+> frame. Quiet wind. It ends on the fox's face, eyes on the lens.
+
+## References
+
+`--frame-mode reference` treats the images as references, not frames: name
+what each one gives ("the woman from the first image, holding the bottle
+from the second"). Two to four strong references are enough.

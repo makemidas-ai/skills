@@ -118,11 +118,13 @@ in `makemidas templates custom` and render like built-ins, also as videos.
 
 ## Errors
 
-Exit 2: bad input (unknown template or field, a page over its limits, a
-size the template doesn't take); read the message, it names the field. 3:
-signed out. 4: no free renders left and not enough credits. 5: the render
-failed. 6: network; retry once. 7: a video still rendering: `makemidas get
-<id> --wait`.
+Exit 2: bad input (unknown template or field, a page over its limits, a size
+the template doesn't take); read the message, it names the field. 3: signed
+out. 4: no free renders left and not enough credits. 5: the render failed.
+6: network or server error: a video render may have started anyway, so look
+for it with `makemidas list --json` before running it again; an image render
+can be retried once. 7: a video still rendering: `makemidas get <id>
+--wait`.
 
 In ChatGPT, Claude or another MCP client, the MCP tools `list_templates`,
 `render_template_image`, `render_template_video`, `render_html_image`,

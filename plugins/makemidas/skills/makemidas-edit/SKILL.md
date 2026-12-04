@@ -50,5 +50,7 @@ skill (`makemidas avatar`).
 ## Errors
 
 Exit 2: bad input (unsupported or too large file, clip too long). 3: signed
-out. 4: not enough credits (nothing charged). 5: failed (refunded). 6:
-network; retry once. 7: still running.
+out. 4: not enough credits (nothing charged). 5: failed (refunded): tell the
+user. 6: network or server error: it may have started anyway, so look for it
+with `makemidas list --json` and fetch it with `makemidas get <id> --wait`
+before running the command again. 7: still running.

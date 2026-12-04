@@ -13,9 +13,9 @@ license: MIT
 2. `makemidas auth status --json`. Exit code 3 means signed out: run
    `makemidas auth login` (the user approves in the browser), or use
    `MAKEMIDAS_API_KEY` from the user. Never print or store the key.
-3. Images spend the user's credits. Unless asked otherwise: one image, the
-   default model, `1:1`. Say what a run costs when it is more than a few
-   credits (4K, several images, an expensive model).
+3. Images spend the user's credits. Unless asked otherwise: one image,
+   `1:1`, and a model picked for the job (below). Say what a run costs when
+   it is more than a few credits (4K, several images, an expensive model).
 
 ## Generate
 
@@ -26,12 +26,21 @@ makemidas image "a poster for a jazz night" -r 4K --max-credits 60 --json
 ```
 
 - `--model <id>`: from `makemidas models image --json`, which lists ids,
-  sizes, reference limits and prices. Leave it out for the cheapest model.
-  To find a family (Nano Banana, GPT Image…), match the label in that list.
+  sizes, reference limits and prices. Left out, the cheapest model runs:
+  fine for a draft. For a finished image pick by need, matching the family
+  by its label in that list: Nano Banana (2 or 2.1) for most finished
+  images, photo edits and several references; GPT Image or Nano Banana Pro
+  when words are drawn in the picture; Flux 3 Klein or the default for cheap
+  drafts. Use the model the user names, and say which one you picked.
 - `--aspect` (`1:1`, `16:9`, `9:16`, `3:2`, …), `--resolution 1K|2K|4K`
   (models that list sizes), `--count 1-4`.
-- `--ref <file|url>` adds a reference image; repeat for more (up to the
-  model's limit). With a reference, the prompt says what to change or keep.
+- `--ref <file|url|asset:<id>>` adds a reference image; repeat for more (up
+  to the model's limit). With a reference, the prompt says what to change or
+  keep. `asset:<id>` is a file in the user's library (`makemidas assets`).
+- `--brand <id|default>` adds a saved brand's look and tone (`makemidas
+  brands`); `--brand-logo` also sends its logo. `--character <id>` uses a
+  saved character as the reference (`makemidas characters`). Use them when
+  the user mentions their brand, product or a recurring character.
 - `--style <id>` (photo, cinematic, film, anime, …); `--enhance` lets
   MakeMidas expand a short prompt.
 - `--out <dir>` picks the folder (default: current directory). Files are
@@ -41,6 +50,13 @@ makemidas image "a poster for a jazz night" -r 4K --max-credits 60 --json
 Images come back within a minute or two. With `--json` the command prints
 the generation (`{ id, kind, model, status, credits, outputs, files }`),
 where `files` are the saved paths.
+
+## Write the prompt
+
+When you write or rewrite the prompt yourself, read
+[references/prompting.md](references/prompting.md) first: the order of a
+good prompt, giving each reference a role, and small fixes to an image you
+like. A prompt the user wrote and wants used as it is goes unchanged.
 
 ## Compare models
 
@@ -62,7 +78,13 @@ makemidas estimate image "a poster" -r 4K --model <id> --json
 
 Exit 2: bad input (check `makemidas models <id>`). 3: signed out. 4: not
 enough credits or a plan limit (nothing charged). 5: the model refused or
-failed (refunded): change the prompt or model. 6: network; retry once.
+failed (refunded): tell the user and suggest a changed prompt or model; run
+again only when they say so. 6: network or server error: the image may have
+been made anyway, so look for it with `makemidas list --json` (and fetch it
+with `makemidas get <id> --wait`) before running the command again.
+
+A run that worked but disappoints is not permission for another: suggest
+the change and its price, and wait for the user.
 
 ## Exact text
 
@@ -72,6 +94,13 @@ template or the user's own HTML (the makemidas-templates skill):
 `makemidas render announcement --set headline="…" --set image=generation:<id>`
 (`makemidas template <id>` lists each template's fields).
 
-## Show the result
+## Check and show the result
 
-Show the user the saved files (open or embed them if your environment can).
+Open each saved file before handing it over (your file-reading tool shows
+images) and compare it with the request: the subject, any text spelled
+exactly, faces and hands, the product's shape, label and logo, the aspect
+ratio, and that each reference did its job. Show the user the files (open or
+embed them if your environment can) and say plainly what is off, with the
+smallest fix. A clear model failure (text garbled, a reference ignored) is
+worth a `makemidas feedback --kind other --generation <id>` report; say that
+you sent it.
