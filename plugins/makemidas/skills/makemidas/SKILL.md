@@ -1,6 +1,6 @@
 ---
 name: makemidas
-description: Set up and use the MakeMidas CLI, which makes AI images, videos, short films, songs, sound effects, voiceovers, talking avatars and transcripts, renders HTML templates, and edits pictures and clips with the user's MakeMidas credits (Nano Banana, GPT Image, Seedream, Flux, Seedance, Kling, Veo, Wan, Suno, Lyria, Gemini TTS, Whisper…). Use to install or sign in to the CLI, check credits, plans or model prices, list or delete past generations, keep files in the asset library, or when a request mixes several kinds of media; for one clear task prefer the focused skill (makemidas-image, makemidas-video, makemidas-film, makemidas-film-edit, makemidas-templates, makemidas-avatar, makemidas-music, makemidas-sound-effects, makemidas-voiceover, makemidas-transcribe, makemidas-edit, makemidas-creative-director). Spends the user's MakeMidas credits.
+description: Set up and use the MakeMidas CLI, which makes AI images, videos, short films, songs, sound effects, voiceovers, talking avatars and transcripts, renders HTML templates, and edits pictures and clips with the user's MakeMidas credits (Nano Banana, GPT Image, Seedream, Flux, Seedance, Kling, Veo, Wan, Suno, Lyria, Gemini TTS, Whisper…). Use to install or sign in to the CLI, check credits, plans or model prices, list or delete past generations, keep files in the asset library, or when a request mixes several kinds of media; for one clear task prefer the focused skill (makemidas-image, makemidas-product-photoshoot, makemidas-video, makemidas-film, makemidas-film-edit, makemidas-templates, makemidas-avatar, makemidas-music, makemidas-sound-effects, makemidas-voiceover, makemidas-transcribe, makemidas-edit, makemidas-creative-director). Spends the user's MakeMidas credits.
 license: MIT
 ---
 
@@ -15,6 +15,7 @@ stdout, progress to stderr. Every command takes `--json`.
 | The user wants | Skill | Command |
 |---|---|---|
 | An image, an edit of a picture, or models side by side | `makemidas-image` | `image`, `compare` |
+| A set of product photos: hero, lifestyle, details, store sizes | `makemidas-product-photoshoot` | `remove-bg`, `image`, `assets keep` |
 | Exact text: an OG image, quote card, banner, lower third, title card, or their own HTML as an image or animated video | `makemidas-templates` | `templates`, `render`, `html`, `template save` |
 | A video clip, or a picture animated | `makemidas-video` | `video` |
 | A song, jingle or instrumental | `makemidas-music` | `music` |

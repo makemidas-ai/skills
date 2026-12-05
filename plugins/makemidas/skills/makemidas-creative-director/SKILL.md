@@ -54,6 +54,9 @@ or faster. Recommend one and say why. Then wait for the user's pick.
   guidelines and style pictures; `--brand-logo` only when the logo must
   show), `--character <id>` for a saved character, `--ref asset:<id>` for a
   library file such as the product.
+- A set of product images (listing, launch, catalog):
+  `makemidas-product-photoshoot`, which plans the shots, makes a style
+  anchor first and keeps the product exact across the set.
 - Clips: `makemidas-video`, with the same `--brand`, `--character` and
   `--ref`.
 - Several shots, a story, an ad: `makemidas-film` (`--brand <id>`,

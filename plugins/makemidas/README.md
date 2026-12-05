@@ -17,6 +17,7 @@ MakeMidas credits from Claude Code, Cursor and other agents.
 |---|---|
 | `makemidas` | Setup, sign-in, credits, prices, past generations; routes to the others |
 | `makemidas-image` | Images from a prompt or pictures; compare image models |
+| `makemidas-product-photoshoot` | A consistent set of product images from photos of the real product: hero, lifestyle, details, sized for each store |
 | `makemidas-video` | Video clips from text, a first frame or first and last frames |
 | `makemidas-film` | Short films, ads and TikTok/Reels videos: script, storyboard, approved frames and clips, talking shots, subtitles, one assembled MP4 |
 | `makemidas-film-edit` | Re-cut a finished film on your computer with HyperFrames: word-by-word captions, slow push-ins instead of frozen frames, edits in plain words; free |
