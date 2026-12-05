@@ -22,15 +22,17 @@ and nothing is charged. Cut first, then caption the cut.
 ## 1. A transcript with every word timed
 
 ```bash
-makemidas estimate transcribe talk.mp4 -m nvidia/nemotron-3.5-transcribe --json
-makemidas transcribe talk.mp4 -m nvidia/nemotron-3.5-transcribe --format json --json
+makemidas estimate transcribe talk.mp4 --json
+makemidas transcribe talk.mp4 --format json --json
 ```
 
-Nemotron times every word (about 40 languages; 30 credits an hour, at
-least 1). Say the price and wait for a yes. A transcript the user already
-has from `--format json` works too; one from Whisper (the default model)
-has sentence times only, and the commands then estimate each word's time,
-which is fine for captions on clear speech but can cut mid-word.
+Both models time every word: Whisper (the default) is strongest on names
+and non-English audio, `-m nvidia/nemotron-3.5-transcribe` is faster and
+cheaper (about 40 languages). Say the price and wait for a yes. A
+transcript the user already has from `--format json` works too; a Whisper
+one made before 2026-12-05 has sentence times only, and the commands then
+estimate each word's time, which is fine for captions on clear speech but
+can cut mid-word.
 
 Read the transcript's `text` before going on: names and terms that came
 out wrong will show in the captions. Fix a word's spelling in the JSON's
