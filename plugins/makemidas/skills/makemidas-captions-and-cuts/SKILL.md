@@ -11,8 +11,9 @@ and nothing is charged. Cut first, then caption the cut.
 
 ## Before you start
 
-1. `makemidas --version` must be 0.11.0 or later (`npm i -g
-   @makemidas/cli@latest` with the user's yes, or `npx -y @makemidas/cli`).
+1. `makemidas --version` must be 0.11.0 or later, 0.12.0 for `--position`
+   (`npm i -g @makemidas/cli@latest` with the user's yes, or
+   `npx -y @makemidas/cli`).
 2. FFmpeg (`ffmpeg -version`) for both; Node.js 22+ for captions, which
    render with HyperFrames (its first render downloads a headless Chrome).
    Missing tools exit 2 with where to get them.
@@ -73,13 +74,18 @@ makemidas captions talk-cut.mp4 --transcript talk-cut.json --json
 - Captions show a few words at a time, white with a black outline, and the
   spoken word turns gold. A tall video gets about 3 words a caption (7 or
   so Chinese characters), a wide one 5; `--max-words 1-8` changes it.
-  They sit clear of the buttons TikTok, Reels and Shorts draw.
+- `--position auto|bottom|middle|top`: `auto` (the default) keeps them
+  clear of the buttons TikTok, Reels and Shorts draw on a tall video (30%
+  up) and near the bottom on a wide one. When they cover the product, a
+  face or on-screen text, use `bottom` (or `top`); `bottom` on a tall video
+  sits under the apps' caption area, so it suits videos not made for them.
 - Rendering takes a few seconds for each second of video; tell the user
   before a long one. `--no-render` writes the project only.
 
 Check it: `makemidas frames <name>-captions.mp4 --count 8` and open the
 contact sheet. Captions must be readable, inside the frame, spelled right,
-and match what is said in that frame.
+match what is said in that frame, and not cover what the video is about
+(move them with `--position` and `--force`).
 
 ## Changing the look
 
@@ -93,8 +99,8 @@ script (`#FFC83D`). Edit it for what the user asks ("bigger", "higher",
 cd <name>-captions && npm run render
 ```
 
-Different words per caption need `makemidas captions … --max-words n
---force` (it rewrites the project).
+Different words per caption or another place need `makemidas captions …
+--max-words n --position <p> --force` (it rewrites the project).
 
 ## Errors
 
