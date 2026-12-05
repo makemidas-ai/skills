@@ -25,9 +25,10 @@ Claude.
 | [`makemidas-sound-effects`](plugins/makemidas/skills/makemidas-sound-effects) | Sound effects and seamless loops |
 | [`makemidas-voiceover`](plugins/makemidas/skills/makemidas-voiceover) | Text to speech |
 | [`makemidas-transcribe`](plugins/makemidas/skills/makemidas-transcribe) | Transcripts and subtitles |
+| [`makemidas-captions-and-cuts`](plugins/makemidas/skills/makemidas-captions-and-cuts) | Cut a talking video on its words (retakes, um and uh, pauses) and burn in word-by-word captions, on your computer; free |
 | [`makemidas-edit`](plugins/makemidas/skills/makemidas-edit) | Background removal, image and video upscaling |
 
-The [`makemidas`](plugins/makemidas) plugin bundles all fourteen skills and
+The [`makemidas`](plugins/makemidas) plugin bundles all fifteen skills and
 the MakeMidas MCP server.
 
 ## Install

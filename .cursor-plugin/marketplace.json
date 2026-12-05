@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "AI image, video and audio generation plugins from MakeMidas",
-    "version": "0.11.0"
+    "version": "0.12.0"
   },
   "plugins": [
     {
       "name": "makemidas",
       "source": "./plugins/makemidas",
-      "description": "Make AI images, videos, short films, music, sound effects, voiceovers, talking avatars, transcripts and template images with your MakeMidas credits: the MakeMidas MCP server plus fourteen CLI skills"
+      "description": "Make AI images, videos, short films, music, sound effects, voiceovers, talking avatars, transcripts and template images with your MakeMidas credits: the MakeMidas MCP server plus fifteen CLI skills"
     }
   ]
 }
