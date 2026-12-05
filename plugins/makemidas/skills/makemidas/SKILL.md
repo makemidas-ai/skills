@@ -116,8 +116,15 @@ Files kept in the user's library can be used in any generation as
 ```bash
 makemidas assets --q "logo" --kind image --json
 makemidas assets upload logo.png product.jpg --tag brand --json
+makemidas assets keep <generationId>/2 --tag hero --json  # a result (CLI 0.10.0)
 makemidas assets delete <id> --yes       # only when the user asks
 ```
+
+A result worth reusing (a product shot, a character pose, a jingle) goes
+into the library: add `--keep --tag <tag>` to the generating command, or
+run `assets keep <generationId>[/<n>]` afterwards (every finished output
+without `/<n>`). It is copied on MakeMidas, so it costs no credits; a full
+library prints a warning and the result is still saved locally.
 
 ## Exit codes
 
