@@ -35,7 +35,8 @@ makemidas transcribe meeting.wav -m nvidia/nemotron-3.5-transcribe --json
   transcript on stdout; `--title` names it. The JSON holds `text`,
   `segments` (`start`, `end`, `speaker`, `text`) and, with Nemotron,
   `words` (`word`, `start`, `end`, `speaker`): every word's time, for
-  word-by-word captions or a cut on a word.
+  word-by-word captions or a cut on a word (`makemidas captions` and
+  `makemidas cut`, the makemidas-captions-and-cuts skill).
 - `-m, --model`: the default is `openai/whisper-large-v2`, strongest on
   names and non-English audio; `nvidia/nemotron-3.5-transcribe` is faster
   and times every word. Use Nemotron when the user needs word times.

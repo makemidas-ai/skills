@@ -1,6 +1,6 @@
 ---
 name: makemidas
-description: Set up and use the MakeMidas CLI, which makes AI images, videos, short films, songs, sound effects, voiceovers, talking avatars and transcripts, renders HTML templates, and edits pictures and clips with the user's MakeMidas credits (Nano Banana, GPT Image, Seedream, Flux, Seedance, Kling, Veo, Wan, Suno, Lyria, Gemini TTS, Whisper…). Use to install or sign in to the CLI, check credits, plans or model prices, list or delete past generations, keep files in the asset library, or when a request mixes several kinds of media; for one clear task prefer the focused skill (makemidas-image, makemidas-product-photoshoot, makemidas-video, makemidas-film, makemidas-film-edit, makemidas-templates, makemidas-avatar, makemidas-music, makemidas-sound-effects, makemidas-voiceover, makemidas-transcribe, makemidas-edit, makemidas-creative-director). Spends the user's MakeMidas credits.
+description: Set up and use the MakeMidas CLI, which makes AI images, videos, short films, songs, sound effects, voiceovers, talking avatars and transcripts, renders HTML templates, and edits pictures and clips with the user's MakeMidas credits (Nano Banana, GPT Image, Seedream, Flux, Seedance, Kling, Veo, Wan, Suno, Lyria, Gemini TTS, Whisper…). Use to install or sign in to the CLI, check credits, plans or model prices, list or delete past generations, keep files in the asset library, or when a request mixes several kinds of media; for one clear task prefer the focused skill (makemidas-image, makemidas-product-photoshoot, makemidas-video, makemidas-film, makemidas-film-edit, makemidas-templates, makemidas-avatar, makemidas-music, makemidas-sound-effects, makemidas-voiceover, makemidas-transcribe, makemidas-captions-and-cuts, makemidas-edit, makemidas-creative-director). Spends the user's MakeMidas credits.
 license: MIT
 ---
 
@@ -23,6 +23,7 @@ stdout, progress to stderr. Every command takes `--json`.
 | A voiceover from text | `makemidas-voiceover` | `speech` |
 | A photo that talks: presenter, spokesperson, UGC ad | `makemidas-avatar` | `avatar` |
 | A transcript or subtitles from audio or video | `makemidas-transcribe` | `transcribe` |
+| Captions burned into a video, or a recording cut on its words (retakes, um, pauses) | `makemidas-captions-and-cuts` | `captions`, `cut` |
 | A background removed, an image or clip upscaled | `makemidas-edit` | `remove-bg`, `upscale`, `upscale-video` |
 | A short film, ad, TikTok/Reels video or multi-shot video, assembled | `makemidas-film` | `film` |
 | Re-cut a finished film: word-by-word captions, smoother pacing, own edits | `makemidas-film-edit` | `film edit` |
