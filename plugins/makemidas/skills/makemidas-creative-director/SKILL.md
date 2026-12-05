@@ -23,6 +23,7 @@ makemidas characters --json             # saved characters (mascots, people, pro
 makemidas assets --kind image --json    # files in the asset library
 makemidas assets --q "logo" --json
 makemidas list --json                   # what they made recently
+makemidas examples "product bottle" --json   # real results and their prompts, for ideas
 ```
 
 Read the guidelines for palette, fonts, tone, and the do/don't lists; note

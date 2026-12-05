@@ -34,10 +34,13 @@ view, and ask the user whether it looks right before anything else uses it.
 
 ## Save and reuse it
 
-- The CLI cannot save a character yet. The user saves it on makemidas.com
-  (Dashboard → Characters, `https://makemidas.com/dashboard/characters`),
-  with the sheet and, for a real person, their best original photo. Then
-  `makemidas characters --json` shows its id.
+- Once the user approves the sheet, save it as a character (CLI 0.8.0):
+  `makemidas characters create "Mia" --from <generationId> --description
+  "short red bob, green raincoat" --json` (`--image n` picks another output
+  of that generation). Add the best original photo of a real person, or
+  more views, with `makemidas characters add <id> photo.jpg`. Up to 20
+  characters and 10 images each. Older CLIs: the user saves it on
+  makemidas.com/dashboard/characters.
 - Use it with `--character <id>` on `makemidas image`, `video` and
   `avatar`, and `--characters <id,…>` on films.
 - Keep the clean face portrait as a file of its own (or in the asset

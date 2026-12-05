@@ -27,11 +27,13 @@ makemidas image "a poster for a jazz night" -r 4K --max-credits 60 --json
 
 - `--model <id>`: from `makemidas models image --json`, which lists ids,
   sizes, reference limits and prices. Left out, the cheapest model runs:
-  fine for a draft. For a finished image pick by need, matching the family
-  by its label in that list: Nano Banana (2 or 2.1) for most finished
-  images, photo edits and several references; GPT Image or Nano Banana Pro
-  when words are drawn in the picture; Flux 3 Klein or the default for cheap
-  drafts. Use the model the user names, and say which one you picked.
+  fine for a draft. For a finished image pick by need:
+  `makemidas models image --for final|edit|text|references --json` lists
+  the models good for it (CLI 0.8.0). By family: Nano Banana (2 or 2.1)
+  for most finished images, photo edits and several references; GPT Image
+  or Nano Banana Pro when words are drawn in the picture; Flux 3 Klein or
+  the default for cheap drafts. Use the model the user names, and say
+  which one you picked.
 - `--aspect` (`1:1`, `16:9`, `9:16`, `3:2`, …), `--resolution 1K|2K|4K`
   (models that list sizes), `--count 1-4`.
 - `--ref <file|url|asset:<id>>` adds a reference image; repeat for more (up
