@@ -1,7 +1,7 @@
 {
   "name": "makemidas",
   "displayName": "MakeMidas",
-  "version": "0.12.0",
+  "version": "0.12.1",
   "description": "Make AI images, videos, short films, music, sound effects, voiceovers, talking avatars, transcripts and template images with your MakeMidas credits. Adds the MakeMidas MCP server (sign in once with OAuth) and fifteen skills for the MakeMidas CLI.",
   "author": {
     "name": "MakeMidas",
