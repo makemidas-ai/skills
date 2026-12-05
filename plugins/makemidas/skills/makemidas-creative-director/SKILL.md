@@ -98,6 +98,9 @@ unsure.
   without the user's rights to them.
 - New files the user hands over (a logo, a product photo) go into the
   library once: `makemidas assets upload <file> --tag <tag>`.
+- Results the user approves go there too, tagged by campaign, so the next
+  piece can build on them: `--keep --tag <campaign>` on the generating
+  command, or `makemidas assets keep <generationId>[/<n>] --tag <campaign>`.
 - In ChatGPT, Claude or another MCP client, the MakeMidas MCP tools
   `get_brand`, `list_brands`, `list_characters`, `search_assets` and
   `search_examples` give the same context, and the generate, template and

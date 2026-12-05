@@ -1,6 +1,6 @@
 {
   "name": "makemidas",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Make AI images, videos, short films, music, sound effects, voiceovers, talking avatars, transcripts and exact-text template images (Nano Banana, GPT Image, Seedream, Seedance, Kling, Veo, Suno, Lyria, Gemini TTS, Whisper…) with your MakeMidas credits: the MakeMidas MCP server and thirteen skills for the MakeMidas CLI.",
   "author": {
     "name": "MakeMidas",
