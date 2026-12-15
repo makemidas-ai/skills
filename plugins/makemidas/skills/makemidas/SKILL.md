@@ -24,7 +24,7 @@ stdout, progress to stderr. Every command takes `--json`.
 | A photo that talks: presenter, spokesperson, UGC ad | `makemidas-avatar` | `avatar` |
 | A transcript or subtitles from audio or video | `makemidas-transcribe` | `transcribe` |
 | Captions burned into a video, or a recording cut on its words (retakes, um, pauses) | `makemidas-captions-and-cuts` | `captions`, `cut` |
-| A background removed, an image or clip upscaled | `makemidas-edit` | `remove-bg`, `upscale`, `upscale-video` |
+| A background removed, an image or clip upscaled, voices split from music, a video dubbed into another language | `makemidas-edit` | `remove-bg`, `upscale`, `upscale-video`, `separate`, `dub` |
 | A short film, ad, TikTok/Reels video or multi-shot video, assembled | `makemidas-film` | `film` |
 | Re-cut a finished film: word-by-word captions, smoother pacing, own edits | `makemidas-film-edit` | `film edit` |
 | Ideas, a campaign or a set of on-brand pieces | `makemidas-creative-director` | `brands`, `characters`, `assets`, then the others |
@@ -95,6 +95,11 @@ the table is the same advice by family.
 | An edit of a photo, several references, a face or product kept | Nano Banana | Seedance with `--frame-mode reference` |
 | Words drawn inside the picture | GPT Image or Nano Banana Pro; exact words: makemidas-templates | put words on afterwards with makemidas-templates |
 | Sound with the clip | | a model whose listing has sound, with `--audio` |
+
+People in a prompt are as the user describes them. Where their looks are
+left open: attractive young adults, about 20 to 30, fresh and natural, with
+clear, smooth skin, each with a look of their own (heritage, hair, clothes);
+no wrinkles, acne or "skin texture" nobody asked for.
 
 Use the model the user names. Say in one line which model you picked and why,
 with its price when it is more than a few credits. When the user is unsure,

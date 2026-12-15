@@ -83,6 +83,10 @@ unsure.
   prompt, the same character reference, the same product file.
 - Write prompts as a photographer or director would: subject, action,
   setting, composition, lens, light, palette, mood, texture.
+- People as the user describes them. Where their looks are left open:
+  attractive young adults, about 20 to 30, fresh and natural, with clear,
+  smooth skin, each with a look of their own (heritage, hair, clothes); no
+  wrinkles, acne or "skin texture" nobody asked for.
 - Fit the channel: 9:16 with the hook in the first second for Reels,
   TikTok and Shorts; 1:1 or 4:5 for feeds; 16:9 for YouTube and sites;
   leave room for the headline the user will add.

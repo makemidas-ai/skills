@@ -106,7 +106,9 @@ nothing else from it. <the shot>. <the look line>" \
 - Props support the product, never compete: fewer, smaller, in the palette.
 - People: hands and partial figures keep the eye on the product. A face
   that must recur across images needs a saved character (makemidas-image,
-  character sheet).
+  character sheet). A face the user left open is an attractive young adult,
+  fresh and natural, with clear, smooth skin and an even tone; no wrinkles,
+  pores or "skin texture" nobody asked for.
 
 ## 5. Check every image
 

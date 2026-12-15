@@ -40,6 +40,17 @@ Example, with a first frame:
 > camera pushes in slowly. Fine snow starts to fall and drifts across the
 > frame. Quiet wind. It ends on the fox's face, eyes on the lens.
 
+## People
+
+What the user says about a person (age, looks, or a style such as gritty
+realism or an elderly character) is kept as written. Only where the looks
+are left open, the person is an attractive young adult, about 20 to 30,
+fresh and natural: clear, smooth skin with an even tone, bright eyes, neat
+hair. Add no wrinkles, acne, pores or "skin texture" nobody asked for, and
+give each person a look of their own (heritage, hair, clothes) instead of a
+default face. Put that look in the first frame's prompt, and repeat the
+same words in every clip they appear in.
+
 ## References
 
 `--frame-mode reference` treats the images as references, not frames: name
