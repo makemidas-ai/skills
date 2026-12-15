@@ -45,6 +45,13 @@ first with makemidas-image: the presenter (`--character <id>`) holding the
 product (`--ref product.jpg`), `--aspect 9:16`, a prompt like "the person
 holds the product near their face and smiles at the camera".
 
+For a new presenter with no photo, make the portrait first with
+makemidas-image, front-facing, mouth closed. Describe them as the user did;
+where the looks are left open, an attractive young adult, about 20 to 30,
+fresh and natural, with clear, smooth skin and a look of their own
+(heritage, hair, clothes). No wrinkles, acne or "skin texture" nobody asked
+for.
+
 ## 3. Price it, then make it
 
 ```bash

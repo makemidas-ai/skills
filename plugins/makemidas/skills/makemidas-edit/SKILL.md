@@ -1,6 +1,6 @@
 ---
 name: makemidas-edit
-description: Remove the background from a photo, upscale an image (2x, 4x, 8x or sharpen), or upscale a short video clip to 1080P, 2K or 4K with the MakeMidas CLI, and save the result. Use when the user wants a transparent PNG/WebP or cutout, a product photo on no background, a bigger or sharper image, or a higher resolution video; also for "抠图", "去背景", "高清放大", "视频放大". Spends the user's MakeMidas credits.
+description: Remove the background from a photo, upscale an image (2x, 4x, 8x or sharpen), upscale a short video clip to 1080P, 2K or 4K, split audio into a voice track and a background track, or dub a video into another language with the MakeMidas CLI, and save the result. Use when the user wants a transparent PNG/WebP or cutout, a product photo on no background, a bigger or sharper image, a higher resolution video, clean dialogue without the music or noise, the background without the voices, or a video translated with its voices kept; also for "抠图", "去背景", "高清放大", "视频放大", "人声分离", "视频翻译", "配音翻译". Spends the user's MakeMidas credits.
 license: MIT
 ---
 
@@ -14,7 +14,8 @@ license: MIT
    `makemidas auth login` (the user approves in the browser), or use
    `MAKEMIDAS_API_KEY` from the user. Never print or store the key.
 3. Edits spend credits: `makemidas models edit --json` lists the prices, and
-   `makemidas estimate remove-bg|upscale|upscale-video <file>` prices one.
+   `makemidas estimate remove-bg|upscale|upscale-video|separate|dub <file>`
+   prices one. `separate` and `dub` need CLI 0.13.0.
 
 ## Remove a background
 
@@ -40,6 +41,39 @@ makemidas upscale-video clip.mp4 --resolution 4K --json   # 1080P, 2K (default) 
 MP4 or MOV, up to 60 seconds; priced per second of the clip. It runs in the
 background on the server: the CLI waits and saves the result, or use
 `--no-wait` and `makemidas get <id> --wait`.
+
+## Split audio into voice and background
+
+```bash
+makemidas estimate separate interview.mp3 --json
+makemidas separate interview.mp3 --max-credits 20 --json
+```
+
+Saves two MP3s: `…-voice.mp3` (speech and singing) and `…-background.mp3`
+(music, effects and ambience). Takes MP3, WAV, M4A, AAC or OGG, up to 50 MB
+and 5 minutes; for a video, take its sound out first
+(`ffmpeg -i clip.mp4 -vn sound.mp3`). It suits interviews, recordings and a
+clip's own sound: copyrighted songs are refused and refunded.
+
+## Dub a video into another language
+
+```bash
+makemidas models bytedance/seed-audio-1.5-dub --json     # its languages
+makemidas estimate dub demo.mp4 --language es-MX --json
+makemidas dub demo.mp4 --language es-MX --max-credits 100 --json
+```
+
+Translates the speech on its original timing and keeps each speaker's
+voice, the music and the effects. MP4 or MOV, up to 50 MB and 5 minutes;
+`--language` is required (en, zh, es-MX, es-ES, pt-BR, fr, de, ja, ko …).
+It costs several times what a split does, so say the price and get a yes
+first, and dub into one language before doing the rest. You cannot hear the
+result: ask the user, or someone who speaks the language, to check it.
+Words on screen and burned-in captions are not translated.
+
+Both are priced per minute of the file, by the second, with a minimum. Use
+only recordings the user has the rights to, and dub a person's voice only
+with their consent.
 
 Inputs can be files or links. `--out <dir>`, `--force`, `--no-download` and
 `--max-credits <n>` work as on every generating command.

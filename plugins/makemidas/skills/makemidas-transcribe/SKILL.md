@@ -1,6 +1,6 @@
 ---
 name: makemidas-transcribe
-description: Transcribe audio or video to text with timestamps and speakers using the MakeMidas CLI (Whisper and Nemotron), from a local file or a link, and save it as TXT, SRT, VTT or JSON. Use when the user wants a transcript, subtitles or captions file, meeting or interview notes from a recording, or the text of a podcast or video; also for "转写", "语音转文字", "字幕". Spends the user's MakeMidas credits, priced by the recording's length.
+description: Transcribe audio or video to text with timestamps and speakers using the MakeMidas CLI (Whisper, Whisper Turbo and Nemotron), from a local file or a link, and save it as TXT, SRT, VTT or JSON. Use when the user wants a transcript, subtitles or captions file, meeting or interview notes from a recording, or the text of a podcast or video; also for "转写", "语音转文字", "字幕". Spends the user's MakeMidas credits, priced by the recording's length.
 license: MIT
 ---
 
@@ -34,13 +34,15 @@ makemidas transcribe meeting.wav -m nvidia/nemotron-3.5-transcribe --json
 - `--format txt|srt|vtt|json` (default `txt`); `-o -` prints the
   transcript on stdout; `--title` names it. The JSON holds `text`,
   `segments` (`start`, `end`, `speaker`, `text`) and `words` (`word`,
-  `start`, `end`, `speaker`), from either model: every word's time, for
+  `start`, `end`, `speaker`), from every model: every word's time, for
   word-by-word captions or a cut on a word (`makemidas captions` and
   `makemidas cut`, the makemidas-captions-and-cuts skill).
 - `-m, --model`: the default is `openai/whisper-large-v2`, strongest on
   names and non-English audio; `nvidia/nemotron-3.5-transcribe` is faster
-  and cheaper. Both time every word.
-  `makemidas models transcription --json` lists both with prices.
+  and cheaper; `openai/whisper-large-v3-turbo` is the cheapest, but takes
+  only MP3, M4A, WAV, FLAC or OGG up to 25 MB and does not label speakers.
+  All time every word.
+  `makemidas models transcription --json` lists them with prices.
 
 Uploaded files are deleted after 7 days. The CLI waits for the transcript;
 `--no-wait` and `makemidas get <id> --wait` run it in the background.

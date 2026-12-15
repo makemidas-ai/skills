@@ -19,6 +19,11 @@ another.
 - An identity line: the same words for each character's face, hair and
   clothes in every shot they appear in, plus their `characterId` when they
   are in the cast.
+- People as the user describes them (age, looks, a style such as an
+  elderly character or gritty realism). Where the looks are left open: an
+  attractive young adult, about 20 to 30, fresh and natural, with clear,
+  smooth skin and a look of their own (heritage, hair, clothes); no
+  wrinkles, acne or "skin texture" nobody asked for.
 - Shot prompts in English, self-contained (no "same as before"); the
   narration and on-screen words stay in the user's language.
 - Spoken lines short enough for the shot: about 2.5 English words or 4

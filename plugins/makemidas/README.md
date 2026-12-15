@@ -6,10 +6,10 @@ MakeMidas credits from Claude Code, Cursor and other agents.
 
 - **MCP server** (`mcp.json`): `https://makemidas.com/api/mcp`. Sign in once
   with OAuth; tools to generate images, videos, music, sound effects and
-  voiceovers, transcribe, remove backgrounds and upscale, make talking
-  avatars, render HTML templates and your own HTML, check results, list
-  models and credits, read brands, characters and the asset library, run
-  film projects, and save results to Notion.
+  voiceovers, transcribe, remove backgrounds and upscale, split audio, dub
+  videos, make talking avatars, render HTML templates and your own HTML,
+  check results, list models and credits, read brands, characters and the
+  asset library, run film projects, and save results to Notion.
 - **Skills** (`skills/`): drive the [`makemidas` CLI](https://www.npmjs.com/package/@makemidas/cli)
   to save results as files on your computer.
 
@@ -29,6 +29,6 @@ MakeMidas credits from Claude Code, Cursor and other agents.
 | `makemidas-voiceover` | Text to speech in a choice of voices and delivery |
 | `makemidas-transcribe` | Transcripts and subtitles (TXT, SRT, VTT, JSON) |
 | `makemidas-captions-and-cuts` | Cut a talking video on its words and burn in word-by-word captions, on your computer; free |
-| `makemidas-edit` | Background removal, image upscaling, video upscaling |
+| `makemidas-edit` | Background removal, image and video upscaling, splitting voices from background sound, dubbing videos into 30 languages |
 
 Docs: https://makemidas.com/skills · https://makemidas.com/developers
