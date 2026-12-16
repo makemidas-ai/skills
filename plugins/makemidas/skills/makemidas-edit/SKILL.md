@@ -59,13 +59,14 @@ clip's own sound: copyrighted songs are refused and refunded.
 
 ```bash
 makemidas models bytedance/seed-audio-1.5-dub --json     # its languages
-makemidas estimate dub demo.mp4 --language es-MX --json
-makemidas dub demo.mp4 --language es-MX --max-credits 100 --json
+makemidas estimate dub demo.mp4 --language fr --json
+makemidas dub demo.mp4 --language fr --max-credits 100 --json
 ```
 
 Translates the speech on its original timing and keeps each speaker's
 voice, the music and the effects. MP4 or MOV, up to 50 MB and 5 minutes;
-`--language` is required (en, zh, es-MX, es-ES, pt-BR, fr, de, ja, ko …).
+`--language` is required (en, zh, fr, de, ja, ko, pt-BR …); use only codes
+the model lists (Spanish is not offered for now).
 It costs several times what a split does, so say the price and get a yes
 first, and dub into one language before doing the rest. You cannot hear the
 result: ask the user, or someone who speaks the language, to check it.

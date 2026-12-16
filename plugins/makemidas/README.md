@@ -29,6 +29,6 @@ MakeMidas credits from Claude Code, Cursor and other agents.
 | `makemidas-voiceover` | Text to speech in a choice of voices and delivery |
 | `makemidas-transcribe` | Transcripts and subtitles (TXT, SRT, VTT, JSON) |
 | `makemidas-captions-and-cuts` | Cut a talking video on its words and burn in word-by-word captions, on your computer; free |
-| `makemidas-edit` | Background removal, image and video upscaling, splitting voices from background sound, dubbing videos into 30 languages |
+| `makemidas-edit` | Background removal, image and video upscaling, splitting voices from background sound, dubbing videos into other languages |
 
 Docs: https://makemidas.com/skills · https://makemidas.com/developers
