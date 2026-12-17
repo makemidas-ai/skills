@@ -71,10 +71,18 @@ makemidas examples "red fox" --kind image --json   # real results with their mod
 makemidas estimate video "the waves roll in" -d 5 --audio --json
 ```
 
-Every generation costs credits, at the same prices as the website. A new
-account gets free credits once its email is verified; after that they come
-from a monthly plan or a one-time credit pack. Template images have a free
-daily allowance (`makemidas templates` shows what is left).
+Every generation costs credits, at the same prices as the website.
+Credits come from a monthly plan or a one-time credit pack. Template images
+have a free daily allowance (`makemidas templates` shows what is left).
+
+An account that hasn't paid also gets 10 free credits on each day it signs in
+on the website; no command claims them. They pay for Midas Lite images only
+(no watermark, 1 credit each at 1K) and are gone at midnight UTC. `balance`
+leaves them out: `makemidas credits --json` shows them as `daily`, with what
+is left and the model ids they work on. When `balance` is short and `daily`
+has credits, offer an image with
+`--model black-forest-labs/flux-2-klein-4b --resolution 1K`.
+
 `estimate <command>` prices any request with that command's options and
 charges nothing; `--max-credits <n>` on a generating command prices it first
 and stops (exit 4, nothing charged) when it costs more than `n`.
