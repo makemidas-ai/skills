@@ -2,9 +2,23 @@
 name: makemidas-image
 description: Generate or edit AI images with the MakeMidas CLI (Nano Banana, GPT Image, Seedream, Flux, Grok Imagine, Qwen Image) from a prompt or reference pictures, save them to disk, and compare models side by side. Use when the user asks to generate, draw or render an image, illustration, photo, product shot, icon, cover, poster, mockup or thumbnail, to edit, restyle or combine pictures, or to compare image models; also for "生成图片", "画一张", "出图". Spends the user's MakeMidas credits.
 license: MIT
+metadata:
+  cost-boundary: quote-then-confirm
+  estimated-credits: "1-100 per image (Midas Lite 1; most finished models 6-30)"
 ---
 
 # Images with MakeMidas
+
+## Cost
+
+Images spend the user's credits. Spend nothing before the user agrees to a
+price:
+
+1. Plan the job and price it for free with `makemidas estimate image
+   "<prompt>" …` with the same options, then tell the user the credits.
+2. Run it only after they say yes, with `--max-credits` set to that price
+   (nothing is charged if it would cost more). A budget the user already
+   gave ("up to 50 credits") counts as a yes for runs within it.
 
 ## Before you start
 
@@ -14,8 +28,8 @@ license: MIT
    `makemidas auth login` (the user approves in the browser), or use
    `MAKEMIDAS_API_KEY` from the user. Never print or store the key.
 3. Images spend the user's credits. Unless asked otherwise: one image,
-   `1:1`, and a model picked for the job (below). Say what a run costs when
-   it is more than a few credits (4K, several images, an expensive model).
+   `1:1`, and a model picked for the job (below). Price every run first
+   and wait for the user's yes (see Cost).
 
 ## Generate
 

@@ -2,6 +2,9 @@
 name: makemidas-product-photoshoot
 description: Shoot a consistent set of product images with the MakeMidas CLI from one or more photos of the real product - a hero shot, lifestyle scenes, details, in-hand scale and a flat lay that share one light, palette and look, keep the product's shape, colors, label and logo, and fit the store or channel (Amazon, Shopify, Instagram, ads). Plans the shot list and its credit cost first, makes and approves a style anchor, then the rest, checks every image against the product, and keeps the finished set in the asset library. Use when the user wants product photos, an e-commerce or listing image set, a product photoshoot, catalog or packshot images, lifestyle shots of their product, or images for a launch; also for "产品图", "商品主图", "电商图", "一套产品图", "产品摄影", "场景图". For one image use makemidas-image. Spends the user's MakeMidas credits.
 license: MIT
+metadata:
+  cost-boundary: quote-then-confirm
+  estimated-credits: "about 6-30 per image; the whole shot list is priced first"
 ---
 
 # Product photoshoot with MakeMidas
@@ -9,6 +12,18 @@ license: MIT
 A photoshoot is a set: every image shows the same product, exactly, in one
 look. The work is mostly planning and checking; the generating is the easy
 part.
+
+## Cost
+
+Every image spends credits, and a set is several images. Spend nothing
+before the user agrees to a price:
+
+1. Plan the job and price it for free with one `makemidas estimate image …`
+   per shot, added up for the whole shot list, then tell the user the
+   credits.
+2. Run it only after they say yes, with `--max-credits` set to that price
+   (nothing is charged if it would cost more). A budget the user already
+   gave ("up to 50 credits") counts as a yes for runs within it.
 
 ## Before you start
 

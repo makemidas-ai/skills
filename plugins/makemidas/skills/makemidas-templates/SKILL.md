@@ -1,7 +1,10 @@
 ---
 name: makemidas-templates
-description: Make images and short videos where the text must come out exact - link preview (OG) images, quote cards, announcement posts, product promos, title cards, transparent lower thirds and stat cards - from MakeMidas HTML templates, or render the user's own HTML and CSS to a PNG, WebP or a CSS-animated MP4 and save it as a reusable template with fill-in fields, with the MakeMidas CLI. Use when the user wants an OG image, social card, quote graphic, banner with exact wording, lower third, title card, "HTML to image", "screenshot this HTML", or an animated text video; also for "做封面图", "金句卡片", "字幕条", "HTML 转图片". The first renders each day are free. For pictures without exact text use makemidas-image.
+description: Make images and short videos where the text must come out exact - link preview (OG) images, quote cards, announcement posts, product promos, title cards, transparent lower thirds and stat cards - from MakeMidas HTML templates, or render the user's own HTML and CSS to a PNG, WebP or a CSS-animated MP4 and save it as a reusable template with fill-in fields, with the MakeMidas CLI. Use when the user wants an OG image, social card, quote graphic, banner with exact wording, lower third, title card, "HTML to image", "screenshot this HTML", or an animated text video; also for "做封面图", "金句卡片", "字幕条", "HTML 转图片". The first renders each day are free; later images and every video spend MakeMidas credits. For pictures without exact text use makemidas-image.
 license: MIT
+metadata:
+  cost-boundary: quote-then-confirm
+  estimated-credits: "first template images each day free, then 1 per image; videos 1 per started 5 seconds"
 ---
 
 # Templates and HTML with MakeMidas
@@ -9,6 +12,18 @@ license: MIT
 Image models redraw text and get it wrong. Templates are HTML pages rendered
 in a browser, so every word, font and color comes out exactly as given, in
 about a second. The user's default brand fills colors, fonts and logo.
+
+## Cost
+
+The first template images each day are free; later images and every video
+spend credits. Spend nothing before the user agrees to a price:
+
+1. Price it for free: `makemidas credits` shows the free renders left
+   today; after them an image costs 1 credit, and a video 1 credit per
+   started 5 seconds. Tell the user the credits when it is not free.
+2. Render a paid image or any video only after they say yes. A budget the
+   user already gave ("up to 50 credits") counts as a yes for renders
+   within it.
 
 ## Before you start
 

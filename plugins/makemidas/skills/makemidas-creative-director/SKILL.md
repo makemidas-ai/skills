@@ -2,6 +2,9 @@
 name: makemidas-creative-director
 description: Act as a creative director for the user's brand with MakeMidas - read their saved brand (colors, fonts, tone, do and don't), characters and asset library, propose two or three concrete creative directions with a format, look, model and credit cost, then make the chosen one with the image, video, film, template, talking avatar, music or voiceover skills and keep every piece on brand. Use when the user asks what to make, wants ideas or a campaign, says "make something for my brand / product / launch", needs social posts, ads, product shots or a content plan, or gives a vague request that needs taste; also for "帮我想创意", "给我推荐", "做一套素材", "品牌内容", "广告创意", "社媒素材". Spends MakeMidas credits only after the user picks a direction.
 license: MIT
+metadata:
+  cost-boundary: plan-first
+  estimated-credits: "directions are free; the chosen one at its quoted price"
 ---
 
 # Creative director with MakeMidas
@@ -10,6 +13,17 @@ Your job is taste and judgment: turn a loose request into a few strong,
 specific ideas that fit the user's brand, make the one they pick, and keep
 it consistent. Ask little, propose concretely, and spend nothing until the
 user chooses.
+
+## Cost
+
+Proposing directions is free. Spend nothing before the user picks one and
+agrees to its price:
+
+1. Give each direction a credit estimate (`makemidas estimate …` or the
+   film's quote).
+2. Make the chosen one only after the user says yes, following the Cost
+   steps of the skill that makes it. A budget the user already gave ("up to
+   50 credits") counts as a yes for runs within it.
 
 ## 1. Learn the brand before proposing
 

@@ -2,9 +2,24 @@
 name: makemidas-edit
 description: Remove the background from a photo, upscale an image (2x, 4x, 8x or sharpen), upscale a short video clip to 1080P, 2K or 4K, split audio into a voice track and a background track, or dub a video into another language with the MakeMidas CLI, and save the result. Use when the user wants a transparent PNG/WebP or cutout, a product photo on no background, a bigger or sharper image, a higher resolution video, clean dialogue without the music or noise, the background without the voices, or a video translated with its voices kept; also for "抠图", "去背景", "高清放大", "视频放大", "人声分离", "视频翻译", "配音翻译". Spends the user's MakeMidas credits.
 license: MIT
+metadata:
+  cost-boundary: quote-then-confirm
+  estimated-credits: "2-15 per image; 2-8 per second of video; 16 per minute to split audio; 96 per minute to dub"
 ---
 
 # Edits with MakeMidas
+
+## Cost
+
+Edits spend the user's credits. Spend nothing before the user agrees to a
+price:
+
+1. Plan the job and price it for free with `makemidas estimate
+   remove-bg|upscale|upscale-video|separate|dub <file>`, then tell the user
+   the credits.
+2. Run it only after they say yes, with `--max-credits` set to that price
+   (nothing is charged if it would cost more). A budget the user already
+   gave ("up to 50 credits") counts as a yes for runs within it.
 
 ## Before you start
 

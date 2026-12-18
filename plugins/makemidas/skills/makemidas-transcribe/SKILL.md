@@ -2,9 +2,23 @@
 name: makemidas-transcribe
 description: Transcribe audio or video to text with timestamps and speakers using the MakeMidas CLI (Whisper, Whisper Turbo and Nemotron), from a local file or a link, and save it as TXT, SRT, VTT or JSON. Use when the user wants a transcript, subtitles or captions file, meeting or interview notes from a recording, or the text of a podcast or video; also for "转写", "语音转文字", "字幕". Spends the user's MakeMidas credits, priced by the recording's length.
 license: MIT
+metadata:
+  cost-boundary: quote-then-confirm
+  estimated-credits: "6-50 per hour of audio"
 ---
 
 # Transcripts with MakeMidas
+
+## Cost
+
+Transcripts spend credits by the recording's length. Spend nothing before
+the user agrees to a price:
+
+1. Plan the job and price it for free with `makemidas estimate transcribe
+   <file>`, then tell the user the credits.
+2. Run it only after they say yes, with `--max-credits` set to that price
+   (nothing is charged if it would cost more). A budget the user already
+   gave ("up to 50 credits") counts as a yes for runs within it.
 
 ## Before you start
 
