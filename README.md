@@ -48,8 +48,8 @@ Transcribe ./talk.mp4 with MakeMidas, cut the ums and long pauses, and burn in w
 
 ## What the agent will and won't do
 
-- **It prices paid work first.** The skills tell the agent to run `makemidas estimate` or pass `--max-credits`, and film projects charge each stage only at a price you approve.
-- **It does not pay twice.** Through the CLI, every paid request carries an `Idempotency-Key`. When an answer is lost, the agent checks what was made before it asks again.
+- **It prices paid work first.** Each skill declares its cost boundary in its front matter (`metadata.cost-boundary`: `free`, `plan-first`, `quote-then-confirm` or `staged-confirm`) and has a Cost section. A skill that spends credits has the agent run `makemidas estimate`, show you the price and pass `--max-credits` once you agree; film projects charge each stage only at a price you approve.
+- **It does not pay twice.** Every paid request from the CLI carries an `Idempotency-Key`, and the MCP tools that spend credits take an `idempotency_key` argument with the same rules. A retry with the same key returns what the first attempt made instead of charging again; when an answer is lost, the agent checks what was made before it asks again.
 - **It keeps free work local.** Captions, cuts and frame grabs run on your computer with FFmpeg and HyperFrames and cost nothing.
 - **It saves files where you work**, so results go into your repo, your editor or your own cut.
 - **It needs an account.** Everything else runs on MakeMidas and spends your credits. Packs start at $10 for 1,000 credits, and an account that hasn't paid gets 10 free credits for Midas Lite images each day it signs in on the website ([pricing](https://makemidas.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=skills&utm_content=readme_en)).
