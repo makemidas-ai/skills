@@ -6,6 +6,9 @@
 // - every relative Markdown link in a skill points at a file that exists;
 // - prose lines stay within 80 characters (tables, code, links and front
 //   matter are left alone);
+// - every skill declares its cost boundary in `metadata` (`cost-boundary`,
+//   `estimated-credits`) and has a `## Cost` section; a skill that spends
+//   credits prices the job first there and runs only after the user's yes;
 // - the plugin manifests and marketplaces carry one version.
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -44,6 +47,39 @@ function checkFrontMatter(file, folder, text) {
   }
 }
 
+const COST_BOUNDARIES = [
+  'free', // spends no credits
+  'plan-first', // proposals are free; the chosen one is priced and confirmed
+  'quote-then-confirm', // priced first, run only after the user's yes
+  'staged-confirm', // each paid stage priced and confirmed on its own
+];
+
+function checkCost(file, text) {
+  const front = /^---\n([\s\S]*?)\n---\n/.exec(text)?.[1] ?? '';
+  const boundary = /^ {2}cost-boundary: (.+)$/m.exec(front)?.[1]?.trim();
+  const estimate = /^ {2}estimated-credits: (.+)$/m.exec(front)?.[1]?.trim();
+  if (!/^metadata:$/m.test(front) || !boundary) {
+    return report(file, 'no metadata.cost-boundary');
+  }
+  if (!COST_BOUNDARIES.includes(boundary)) {
+    report(file, `cost-boundary "${boundary}" is not one of ${COST_BOUNDARIES}`);
+  }
+  if (!estimate) report(file, 'no metadata.estimated-credits');
+  const cost = /^## Cost\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(text)?.[1];
+  if (!cost) return report(file, 'no "## Cost" section');
+  if (boundary === 'free') return;
+  if (!/estimate|quoted-credits|film get|makemidas credits/.test(cost)) {
+    report(file, '"## Cost" does not say how to price the job first');
+  }
+  if (!/\byes\b/.test(cost)) {
+    report(file, '"## Cost" does not wait for the user\'s yes');
+  }
+  const description = /^description: (.+)$/m.exec(front)?.[1] ?? '';
+  if (!/credits/i.test(description)) {
+    report(file, 'description does not say it spends credits');
+  }
+}
+
 function checkLinks(file, text) {
   for (const [, target] of text.matchAll(/\]\(([^)\s]+)\)/g)) {
     if (/^(https?:|mailto:|#)/.test(target)) continue;
@@ -76,6 +112,7 @@ for (const folder of readdirSync(SKILLS)) {
     continue;
   }
   checkFrontMatter(skill, folder, readFileSync(skill, 'utf8'));
+  checkCost(skill, readFileSync(skill, 'utf8'));
   for (const file of markdownFiles(dir)) {
     const text = readFileSync(file, 'utf8');
     checkLinks(file, text);

@@ -2,12 +2,26 @@
 name: makemidas-captions-and-cuts
 description: Edit a talking video or recording on the user's computer with the MakeMidas CLI - cut it on its words (drop retakes, false starts, a sentence, "um" and "uh", long pauses) and burn in word-by-word captions where a few words pop up at a time and the spoken word lights up - from a word-timed transcript, with FFmpeg and HyperFrames. The cut and the captions are free; only the transcript costs credits (by length). Use when the user wants captions or subtitles burned into a video, TikTok, Reels or Shorts style captions, karaoke or word-by-word captions, to remove filler words, mistakes or silences from a talking-head video, podcast clip, interview or screen recording, or to tighten a voiceover; also for "加字幕", "烧录字幕", "逐词字幕", "剪掉口误", "去掉嗯啊", "删掉停顿", "口播剪辑". For a film made with MakeMidas use makemidas-film-edit.
 license: MIT
+metadata:
+  cost-boundary: quote-then-confirm
+  estimated-credits: "only the transcript, 6-50 per hour of audio; cuts and captions are free"
 ---
 
 # Captions and cuts on the user's computer
 
 Both commands work on a local file and its transcript; nothing is uploaded
 and nothing is charged. Cut first, then caption the cut.
+
+## Cost
+
+Only the transcript spends credits; the cut and the captions are free. Spend
+nothing before the user agrees to a price:
+
+1. Plan the job and price it for free with `makemidas estimate transcribe
+   <file>`, then tell the user the credits.
+2. Run it only after they say yes, with `--max-credits` set to that price
+   (nothing is charged if it would cost more). A budget the user already
+   gave ("up to 50 credits") counts as a yes for runs within it.
 
 ## Before you start
 

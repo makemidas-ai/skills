@@ -2,9 +2,23 @@
 name: makemidas-voiceover
 description: Turn text into a spoken voiceover with the MakeMidas CLI (Gemini 3.8 Flash TTS and other speech models), choosing a voice and how it is read, and save the audio file. Use when the user wants narration, a voiceover, text to speech, a podcast intro or dialogue lines read aloud; also for "配音", "文字转语音", "朗读". Not for songs (makemidas-music). Spends the user's MakeMidas credits, priced per 1,000 characters.
 license: MIT
+metadata:
+  cost-boundary: quote-then-confirm
+  estimated-credits: "7-10 per 1,000 characters (at least 1)"
 ---
 
 # Voiceovers with MakeMidas
+
+## Cost
+
+Voiceovers spend credits per 1,000 characters. Spend nothing before the user
+agrees to a price:
+
+1. Plan the job and price it for free with `makemidas estimate speech
+   "<text>" …`, then tell the user the credits.
+2. Run it only after they say yes, with `--max-credits` set to that price
+   (nothing is charged if it would cost more). A budget the user already
+   gave ("up to 50 credits") counts as a yes for runs within it.
 
 ## Before you start
 

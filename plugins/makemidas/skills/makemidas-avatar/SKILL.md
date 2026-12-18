@@ -2,6 +2,9 @@
 name: makemidas-avatar
 description: Make a talking avatar video with the MakeMidas CLI - lip-sync one portrait photo (or a saved character) to a voice track with InfiniteTalk or Kling AI Avatar 2.0 - for a spokesperson, presenter, UGC-style product ad, course host or explainer; makes the voiceover first with makemidas-voiceover when the user has only a script. Use when the user wants a photo to talk, an AI presenter or avatar, a talking head, a lip-synced video, or a UGC ad with a person speaking to camera; also for "数字人", "对口型", "让照片说话", "口播视频". Not for re-syncing the lips of an existing video or cloning a voice. Spends the user's MakeMidas credits, priced per second of voice.
 license: MIT
+metadata:
+  cost-boundary: quote-then-confirm
+  estimated-credits: "about 10 per second of voice"
 ---
 
 # Talking avatars with MakeMidas
@@ -9,6 +12,17 @@ license: MIT
 `makemidas avatar` turns a still portrait and a voice track into an MP4 as
 long as the track, with the lips synced to it. The speech is the track
 exactly as given; nothing is re-voiced.
+
+## Cost
+
+Talking avatars spend credits per second of voice. Spend nothing before the
+user agrees to a price:
+
+1. Plan the job and price it for free with `makemidas estimate avatar
+   <photo> <voice> …`, then tell the user the credits.
+2. Run it only after they say yes, with `--max-credits` set to that price
+   (nothing is charged if it would cost more). A budget the user already
+   gave ("up to 50 credits") counts as a yes for runs within it.
 
 ## Before you start
 

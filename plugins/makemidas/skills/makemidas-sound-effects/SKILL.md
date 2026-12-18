@@ -2,9 +2,23 @@
 name: makemidas-sound-effects
 description: Generate sound effects and seamless loops with the MakeMidas CLI (Suno Sound Effects and other sound models) from a description, and save the audio files. Use when the user needs a sound effect, Foley, UI sound, impact, whoosh, ambience or a loop at a tempo for a game, app or video; also for "音效", "生成音效". Not for music (makemidas-music) or speech (makemidas-voiceover). Spends the user's MakeMidas credits.
 license: MIT
+metadata:
+  cost-boundary: quote-then-confirm
+  estimated-credits: "2 per effect"
 ---
 
 # Sound effects with MakeMidas
+
+## Cost
+
+Sound effects spend credits. Spend nothing before the user agrees to a
+price:
+
+1. Plan the job and price it for free with `makemidas estimate sfx
+   "<prompt>" …`, then tell the user the credits.
+2. Run it only after they say yes, with `--max-credits` set to that price
+   (nothing is charged if it would cost more). A budget the user already
+   gave ("up to 50 credits") counts as a yes for runs within it.
 
 ## Before you start
 

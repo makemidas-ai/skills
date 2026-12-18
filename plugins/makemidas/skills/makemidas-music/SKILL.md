@@ -2,9 +2,23 @@
 name: makemidas-music
 description: Generate songs, instrumentals, jingles and background music with the MakeMidas CLI (Suno V6, Lyria 3.5 and other music models), with the user's own lyrics or lyrics the model writes, and save the audio files. Use when the user asks for a song, track, beat, jingle, theme, score or music bed, or to sing lyrics they wrote; also for "写首歌", "生成音乐", "配乐". Not for speech (makemidas-voiceover) or sound effects (makemidas-sound-effects). Spends the user's MakeMidas credits.
 license: MIT
+metadata:
+  cost-boundary: quote-then-confirm
+  estimated-credits: "12-15 per track"
 ---
 
 # Music with MakeMidas
+
+## Cost
+
+Songs and tracks spend credits. Spend nothing before the user agrees to a
+price:
+
+1. Plan the job and price it for free with `makemidas estimate music
+   "<prompt>" …`, then tell the user the credits.
+2. Run it only after they say yes, with `--max-credits` set to that price
+   (nothing is charged if it would cost more). A budget the user already
+   gave ("up to 50 credits") counts as a yes for runs within it.
 
 ## Before you start
 

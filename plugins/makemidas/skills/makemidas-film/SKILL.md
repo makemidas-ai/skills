@@ -2,6 +2,9 @@
 name: makemidas-film
 description: Make a short film, ad, short vertical social video (TikTok, Reels, Shorts) or multi-shot video with the MakeMidas CLI film projects - a brief becomes a script and storyboard, the user approves the first frames and then the film at the credits shown, and MakeMidas generates every shot (Seedance, Kling, Veo...), talking shots lip-synced to a cast character, the voiceover and music, burns in subtitles, adds title and end cards and name captions, and assembles one MP4; or download the pieces and a timeline to cut it yourself with ffmpeg. Use when the user wants a short film, a video ad, a TikTok or Reels video, a trailer, a product story, an explainer with several scenes, or a storyboard turned into video; also for "做一部短片", "做个广告片", "短视频", "分镜", "多镜头视频". For one clip use makemidas-video. Spends the user's MakeMidas credits, approved stage by stage.
 license: MIT
+metadata:
+  cost-boundary: staged-confirm
+  estimated-credits: "a few for the script, then each stage at the price film get shows"
 ---
 
 # Short films with MakeMidas
@@ -15,6 +18,17 @@ user approved:
 3. **Film**: a video model animates each frame, a voiceover model reads the
    narration, a music model scores it, and MakeMidas assembles the film
    (assembly is free).
+
+## Cost
+
+Each paid stage runs only at a price the user approved:
+
+1. Writing the script and storyboard costs a few credits: say so, and cap it
+   with `--max-credits`.
+2. `makemidas film get <id>` shows the next stage's price. Ask the user, and
+   approve only after they say yes, with `--quoted-credits <n>`. A budget
+   the user already gave ("up to 50 credits") counts as a yes for runs
+   within it.
 
 ## Before you start
 

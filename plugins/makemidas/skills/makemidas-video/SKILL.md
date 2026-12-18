@@ -2,9 +2,23 @@
 name: makemidas-video
 description: Generate AI video clips with the MakeMidas CLI (Seedance, Kling, Veo, Hailuo, Wan, Gemini Omni, Grok Imagine, HappyHorse) from a prompt, a first frame, a first and last frame or reference images, with or without sound, and save the MP4. Use when the user asks to make a video, clip, animation or b-roll, to animate a picture (image to video), or to make a video between two frames; also for "做个视频", "图生视频", "文生视频". Spends the user's MakeMidas credits, priced per second.
 license: MIT
+metadata:
+  cost-boundary: quote-then-confirm
+  estimated-credits: "5-130 per second of video (a 5 s draft from about 25)"
 ---
 
 # Videos with MakeMidas
+
+## Cost
+
+Clips spend the user's credits, priced per second. Spend nothing before the
+user agrees to a price:
+
+1. Plan the job and price it for free with `makemidas estimate video
+   "<prompt>" …` with the same options, then tell the user the credits.
+2. Run it only after they say yes, with `--max-credits` set to that price
+   (nothing is charged if it would cost more). A budget the user already
+   gave ("up to 50 credits") counts as a yes for runs within it.
 
 ## Before you start
 

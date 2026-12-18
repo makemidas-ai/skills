@@ -2,6 +2,9 @@
 name: makemidas
 description: Set up and use the MakeMidas CLI, which makes AI images, videos, short films, songs, sound effects, voiceovers, talking avatars and transcripts, renders HTML templates, and edits pictures and clips with the user's MakeMidas credits (Nano Banana, GPT Image, Seedream, Flux, Seedance, Kling, Veo, Wan, Suno, Lyria, Gemini TTS, Whisper…). Use to install or sign in to the CLI, check credits, plans or model prices, list or delete past generations, keep files in the asset library, or when a request mixes several kinds of media; for one clear task prefer the focused skill (makemidas-image, makemidas-product-photoshoot, makemidas-video, makemidas-film, makemidas-film-edit, makemidas-templates, makemidas-avatar, makemidas-music, makemidas-sound-effects, makemidas-voiceover, makemidas-transcribe, makemidas-captions-and-cuts, makemidas-edit, makemidas-creative-director). Spends the user's MakeMidas credits.
 license: MIT
+metadata:
+  cost-boundary: quote-then-confirm
+  estimated-credits: "depends on the job; see makemidas models"
 ---
 
 # MakeMidas: setup, credits and routing
@@ -9,6 +12,17 @@ license: MIT
 The `makemidas` CLI sends requests to the user's MakeMidas account, waits for
 the result and saves the files where you run it. Results (file paths) go to
 stdout, progress to stderr. Every command takes `--json`.
+
+## Cost
+
+Every generation spends the user's credits. Spend nothing before the user
+agrees to a price:
+
+1. Plan the job and price it for free with `makemidas estimate <command> …`
+   (same options as the real command), then tell the user the credits.
+2. Run it only after they say yes, with `--max-credits` set to that price
+   (nothing is charged if it would cost more). A budget the user already
+   gave ("up to 50 credits") counts as a yes for runs within it.
 
 ## Pick the skill for the job
 
@@ -110,7 +124,8 @@ clear, smooth skin, each with a look of their own (heritage, hair, clothes);
 no wrinkles, acne or "skin texture" nobody asked for.
 
 Use the model the user names. Say in one line which model you picked and why,
-with its price when it is more than a few credits. When the user is unsure,
+with its price, and run it only after the user agrees to that price (see
+Cost). When the user is unsure,
 draft on a cheap model first, then make the final on a stronger one.
 
 ## 5. Past generations
