@@ -36,8 +36,8 @@ Crea con MakeMidas un set de imágenes para Amazon de ./serum.png: imagen princi
 
 ## Qué hará el agente y qué no
 
-- **Cotiza antes de gastar.** Las skills le indican usar `makemidas estimate` o `--max-credits`, y los proyectos de cortos cobran cada etapa solo al precio que apruebas.
-- **No paga dos veces.** Con la CLI, cada petición de pago lleva un `Idempotency-Key`; si se pierde una respuesta, el agente comprueba lo que se hizo antes de volver a pedirlo.
+- **Cotiza antes de gastar.** Cada skill declara en su front matter si gasta créditos (`metadata.cost-boundary`). Las que gastan le indican al agente usar `makemidas estimate`, mostrarte el precio y pasar `--max-credits` cuando aceptas; los proyectos de cortos cobran cada etapa solo al precio que apruebas.
+- **No paga dos veces.** Cada petición de pago de la CLI lleva un `Idempotency-Key`, y las herramientas MCP que gastan créditos aceptan un argumento `idempotency_key` con las mismas reglas: un reintento con la misma clave devuelve lo que hizo el primero, sin volver a cobrar.
 - **Lo gratuito se hace en tu equipo**: subtítulos, cortes y capturas de fotogramas con FFmpeg y HyperFrames.
 - **Necesita una cuenta.** Lo demás corre en MakeMidas y gasta tus créditos. Los paquetes empiezan en 10 US$ por 1.000 créditos ([precios](https://makemidas.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=skills&utm_content=readme_es)).
 
